@@ -1,42 +1,55 @@
-# Singapore HDB Resale Price Dashboard (2012–2025)
+# SG HDB Resale
 
-An interactive dashboard exploring **311,424 HDB resale transactions** across Singapore from March 2012 to December 2025 — built to help both flat buyers and the curious understand a decade of the public housing resale market.
+What Singapore's HDB resale flats really sell for, worked out from the full public record: 336,639 sales from March 2012 to December 2026.
 
-**Live demo → https://sghdbresale.com**
+**Live site: https://sghdbresale.com**
 
----
+One person builds and runs it with AI coding tools. [How this was made](https://sghdbresale.com/how-this-was-made) shows who did what, how the figures are checked, and the mistakes caught along the way.
 
-## What's inside
+*Figures on this page use data downloaded on 20 December 2026. The site itself updates every week when new sales are published.*
 
-Six pages, each answering a different question:
+## What the record shows
 
-- **Market Overview** — What has the market done over the decade? Median prices, transaction volume, flat-type mix, and a town-by-town comparison, all driven by an adjustable year-range and flat-type filter. Includes a price-vs-growth bubble chart positioning every town.
-- **Find a Flat** — A budget-driven decision tool. Enter your budget, flat type, walking distance to MRT, and minimum remaining lease, and it ranks the towns where you can actually buy — backed by a real boundary map of Singapore and a full affordability matrix.
-- **Analysis by Town** — How much does being near a train station actually cost? Prices broken down across five distance bands (≤200m to >2km), using block-level geocoding.
-- **By District** — All 24 postal districts that contain HDB flats, ranked by median price, price per sqft, volume and growth, with a trend chart comparing up to four at a time.
-- **This Year** — The current year to date, month by month, as a town × flat-type heatmap. The one place on the site that shows the incomplete current year.
-- **Insights** — Five counterintuitive findings buried in the data: the million-dollar-flat explosion, the 80-year lease cliff, the storey premium, the towns the post-COVID boom forgot, and how small flats were left behind.
+- **Prices have levelled off.** The median 4-room flat rose from $400,000 in 2019 to $630,000 in 2025. In 2026 it is $628,000.
+- **Where you buy matters more.** In 2026, 4-room medians run from $530,000 in Jurong West to $1,160,000 in the Central Area.
+- **Million-dollar flats went from rare to regular.** 64 flats sold for $1 million or more in 2019, about 1 in 347. In 2025 it was 1,593, about 1 in 16.
+- **Most of the "high floor premium" isn't about height.** In 2025, 4-room flats above floor 28 sold for 89% more than those on floors 1 to 3. Compare flats in the same town and five-year build period, and the gap is about 20%.
 
-## Data sources
+## What you can do on the site
 
-- **Resale transactions:** [data.gov.sg](https://data.gov.sg) — HDB resale flat prices (Mar 2012 onwards).
-- **Geocoding & MRT distances:** [OneMap API](https://www.onemap.gov.sg) — every block geocoded to compute straight-line distance to the nearest MRT station. **LRT stops are not included**, so Punggol, Sengkang, Bukit Panjang and Choa Chu Kang read as further from rail than they walk; distances also use today's network, so a 2013 sale near a line that opened later still counts as close to it.
-- **Town boundaries:** URA Master Plan planning-area subzones.
+- **Look up prices:** [26 town pages](https://sghdbresale.com/towns/), a [block-by-block map](https://sghdbresale.com/map) and a [search](https://sghdbresale.com/search) of individual sales since 2024.
+- **Explore the market:** six dashboards, covering the [overview](https://sghdbresale.com/overview), [this year](https://sghdbresale.com/this-year), [flats within a budget](https://sghdbresale.com/find-a-flat), [distance to an MRT station](https://sghdbresale.com/analysis-by-town), [postal districts](https://sghdbresale.com/by-district) and [insights](https://sghdbresale.com/insights).
+- **Follow the news:** a [monthly update](https://sghdbresale.com/this-month), a [million-dollar flat count](https://sghdbresale.com/million-dollar-flats) and the official [Resale Price Index](https://sghdbresale.com/resale-price-index).
+- **Plan a purchase:** [calculators](https://sghdbresale.com/calculators) for affordability, loans, grants and stamp duty, and ten plain-English [guides](https://sghdbresale.com/guides/).
 
-## Notes on methodology
+## How it works
 
-- "Affordable" on the Find a Flat page means the **2025 median** for that town, flat type, lease threshold and distance band is at or below your budget — roughly a coin-flip, since half of actual sales were above the median.
-- Two totals appear across the site and both are right: **311,424** sales in 2012–2025, and **311,032** on the Analysis by Town page, which can only cover blocks matched to a station (392 could not be geocoded).
-- Remaining lease is derived from each flat's lease-commencement date (99 years minus age), giving complete coverage across all years.
-- Some figures rest on small transaction counts in thinly-traded slices; these are shown rather than hidden, but should be read as indicative.
-- A few prices in the "Over 2km" MRT band reflect a composition effect (newer, larger flats in less-dense areas) rather than a genuine distance premium — noted on the relevant page.
+1. **Collect.** A weekly script downloads the latest sales from data.gov.sg. If the record has fewer sales than last time, the update is held back.
+2. **Locate.** Each block is matched to its position on OneMap, then to its nearest MRT station.
+3. **Summarise.** Prices become medians by town, flat type and month, so a few extreme sales can't distort them.
+4. **Check.** A new script must reproduce the last trusted figures before it takes over a page.
+5. **Publish.** The pages are rebuilt from the full record and go live.
+
+This repository holds the finished website. The scripts that prepare the data are kept separately.
+
+## Limits
+
+- Everything here describes past sales. It is not a valuation, a forecast or financial advice.
+- MRT distances are straight lines to today's stations, so the real walk is usually longer. LRT stops are not counted, which makes parts of Punggol, Sengkang, Bukit Panjang and Choa Chu Kang look further from rail than they are.
+- 419 of the 336,639 sales could not be matched to a station. They are left out wherever distance is used.
+- Some town and flat-type combinations have only a few sales. Their medians are still shown, so read them as a rough guide.
+- Lease-adjusted prices are an estimate based on past sales. The other prices are medians of recorded sales.
+- The newest month is incomplete until late registrations arrive.
 
 ## Built with
 
-Plain HTML, CSS, and vanilla JavaScript with hand-rolled inline SVG charts — **no frameworks, no runtime dependencies.** Every page is a single self-contained file that works offline, installable as a PWA.
+Plain HTML, CSS and JavaScript, with hand-written SVG charts and no framework. The block map uses [MapLibre](https://maplibre.org). Python prepares the data and builds the pages. The site works on phones, has a dark mode and can be installed as an app.
 
-Data is aggregated in Python and inlined at build time. Pages 2, 3, 5 and 6 are generated from templates in the parent folder (`build_page2.py`, `build_page3.py`, `build_page5.py`, `build_page6.py`) — edit the template, not the file in `github/`. The Overview and Insights pages are still hand-maintained with their data pasted in.
+## Sources
 
----
+- **Resale records and Resale Price Index:** HDB, through [data.gov.sg](https://data.gov.sg)
+- **Block locations and base map:** [OneMap](https://www.onemap.gov.sg), Singapore Land Authority
+- **Town outlines:** URA Master Plan 2019 planning areas, through data.gov.sg
+- **Font:** Barlow, under the SIL Open Font License 1.1
 
-*Built as a personal project. Not financial advice — just data.*
+Not affiliated with HDB.
