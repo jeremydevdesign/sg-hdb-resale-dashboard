@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1c1c1a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#152636" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="HDB Resale">
@@ -35,246 +35,23 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257747517291345" crossorigin="anonymous"></script>
 <title>HDB Affordability Calculator - How much flat can you afford? - SG HDB Resale</title>
 <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-<style>
-:root{
-  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --font-serif:"Iowan Old Style","Palatino Linotype",Palatino,"Georgia",serif;
-  --color-background-primary:#fff;--color-background-secondary:#f5f5f4;--color-background-info:#eef4fb;
-  --color-text-primary:#1a1a1a;--color-text-secondary:#6b6b6b;--color-text-tertiary:#6f6f6f;
-  --color-text-info:#2c6cb0;--color-text-success:#0f6e56;--color-text-danger:#993c1d;
-  --color-border-primary:#d4d4d4;--color-border-secondary:#e0e0e0;--color-border-tertiary:#ececec;
-  --border-radius-md:10px;--border-radius-lg:14px;
-}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --color-background-primary:#1c1c1a;--color-background-secondary:#2a2a28;--color-background-info:#1e2a38;
-  --color-text-primary:#f5f5f3;--color-text-secondary:#a8a8a4;--color-text-tertiary:#949490;
-  --color-text-info:#6aa9e0;--color-text-success:#4cc4a0;--color-text-danger:#e08a6a;
-  --color-border-primary:#3a3a38;--color-border-secondary:#333331;--color-border-tertiary:#2c2c2a;
-}}
-:root[data-theme="dark"]{
-  --color-background-primary:#1c1c1a;--color-background-secondary:#2a2a28;--color-background-info:#1e2a38;
-  --color-text-primary:#f5f5f3;--color-text-secondary:#a8a8a4;--color-text-tertiary:#949490;
-  --color-text-info:#6aa9e0;--color-text-success:#4cc4a0;--color-text-danger:#e08a6a;
-  --color-border-primary:#3a3a38;--color-border-secondary:#333331;--color-border-tertiary:#2c2c2a;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans)}
-.tnum{font-variant-numeric:tabular-nums}
-
-.nav{position:sticky;top:0;z-index:50;background:var(--color-background-primary);border-bottom:1px solid var(--color-border-secondary);box-shadow:0 1px 0 rgba(0,0,0,0.02)}
-.nav-inner{max-width:1000px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:58px;justify-content:space-between}
-.nav-brand{font-size:13px;font-weight:600;color:var(--color-text-primary);white-space:nowrap;display:flex;align-items:center;gap:7px;text-decoration:none}
-.nav-brand svg{flex-shrink:0}
-.nav-link{font-size:13px;font-weight:500;padding:8px 15px;border-radius:8px;color:var(--color-text-secondary);text-decoration:none;white-space:nowrap;transition:all .12s;border:1px solid transparent}
-.nav-link:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
-.nav-link.active{background:var(--color-text-primary);color:var(--color-background-primary)}
-/*NAVDROPDOWN*/
-.nav-group{position:relative;display:inline-flex}
-.nav-group-btn{font-family:inherit;cursor:pointer;background:transparent;display:inline-flex;align-items:center;gap:5px}
-.nav-caret{opacity:.65;transition:transform .15s}
-.nav-group[data-open="true"] .nav-caret{transform:rotate(180deg)}
-.nav-menu{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:196px;background:var(--color-background-primary);border:1px solid var(--color-border-primary);border-radius:var(--border-radius-md);box-shadow:0 8px 28px rgba(0,0,0,.14);padding:6px;z-index:60}.nav-group[data-open="true"] .nav-menu::before{content:"";position:absolute;left:0;right:0;top:-6px;height:6px}
-.nav-group[data-open="true"] .nav-menu{display:block}
-.nav-menu-link{display:block;font-size:13px;font-weight:500;padding:8px 12px;border-radius:6px;color:var(--color-text-secondary);text-decoration:none;white-space:nowrap;border:1px solid transparent}
-.nav-menu-link:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
-.nav-menu-link.active{color:var(--color-text-primary);font-weight:640;background:var(--color-background-secondary)}
-.nav-toggle{display:none;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:1px solid var(--color-border-secondary);background:transparent;border-radius:8px;color:var(--color-text-secondary);cursor:pointer;transition:background .12s,color .12s,border-color .12s}
-.nav-toggle:hover{background:var(--color-background-secondary);color:var(--color-text-primary);border-color:var(--color-border-primary)}
-.nav-toggle svg{display:block}
-.nav-links{display:contents}
-@media(max-width:900px){
-.nav-inner{flex-wrap:nowrap;min-height:54px;padding:8px 1rem;gap:8px}
-.nav-brand{margin-right:auto}
-.nav-toggle{display:inline-flex}
-.nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;background:var(--color-background-primary);border-bottom:1px solid var(--color-border-secondary);box-shadow:0 10px 28px rgba(0,0,0,.14);padding:8px 1rem 12px;max-height:calc(100vh - 54px);overflow-y:auto}
-.nav[data-menu-open="true"] .nav-links{display:flex}
-.nav-links .nav-link{width:100%;box-sizing:border-box;text-align:left;font-size:14px;padding:11px 12px}
-.nav-links .nav-link.active{background:var(--color-text-primary);color:var(--color-background-primary)}
-.nav-group{display:block;width:100%;position:static}
-.nav-links .nav-group-btn{width:100%;justify-content:flex-start;font-size:12px;font-weight:700;color:var(--color-text-tertiary);padding:14px 12px 4px;cursor:default}
-.nav-links .nav-group-btn.active{background:transparent;color:var(--color-text-tertiary)}
-.nav-caret{display:none}
-.nav-menu{display:block;position:static;border:none;box-shadow:none;padding:0;min-width:0;background:transparent}
-.nav-group[data-open="true"] .nav-menu::before{display:none}
-.nav-menu-link{padding:10px 12px 10px 22px;font-size:14px}
-}
-.theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:1px solid var(--color-border-secondary);background:transparent;border-radius:8px;color:var(--color-text-secondary);cursor:pointer;transition:background .12s,color .12s,border-color .12s}
-.nav-toggle,.theme-toggle{position:relative}.nav-toggle::after,.theme-toggle::after{content:"";position:absolute;inset:-7px}.skip{position:absolute;left:-9999px;top:8px;z-index:200;padding:8px 12px;border-radius:8px;background:var(--color-background-primary);color:var(--color-text-primary);border:1px solid var(--color-border-primary)}.skip:focus{left:8px}.nav-brand{text-decoration:none}
-/*MEASURE*/.method p,aside.method p,figcaption,.about-data p,.hub-how p,.assump p,.chart-note,.note,.foot,.coverage{max-width:72ch}
-.theme-toggle:hover{background:var(--color-background-secondary);color:var(--color-text-primary);border-color:var(--color-border-primary)}
-.theme-toggle svg{width:17px;height:17px;display:block}
-
-a{color:var(--color-text-info)}
-
-.article{max-width:720px;margin:0 auto;padding:0 1.5rem}
-.kicker{margin-top:2.5rem;font-size:14px;font-weight:500;color:var(--color-text-tertiary)}
-.crumbs{margin-top:1.5rem;font-size:13px;color:var(--color-text-tertiary)}
-.crumbs a{color:var(--color-text-secondary);text-decoration:none}
-.crumbs a:hover{text-decoration:underline}
-.hubhead{margin:0 0 18px}
-.hubhead.hubhead-top{margin:0}
-.hubhead.hubhead-body{margin-top:14px}
-.crumbs{font-size:12px;color:var(--color-text-tertiary);margin:0 0 11px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.crumbs a{color:var(--color-text-secondary);text-decoration:none}
-.crumbs a:hover{color:var(--color-text-info);text-decoration:underline}
-.crumbs .sep{opacity:.45}
-.crumbs .here{color:var(--color-text-primary);font-weight:500}
-.hubhead .hub-purpose{font-size:14.5px;line-height:1.5;color:var(--color-text-secondary);margin:0 0 12px;max-width:66ch}
-.hub-how{background:var(--color-background-info);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:0 14px;margin:0}
-.hub-how>summary{list-style:none;cursor:pointer;font-size:12px;font-weight:600;color:var(--color-text-info);padding:11px 0;display:flex;align-items:center;gap:8px}
-.hub-how>summary::-webkit-details-marker{display:none}
-.hub-how>summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
-.hub-how[open]>summary::after{transform:rotate(45deg)}
-.hub-how-body{padding:0 0 13px;color:var(--color-text-secondary);max-width:66ch}
-.hubhead .hub-how-body p{font-size:13.5px;line-height:1.55;margin:0 0 8px}
-.hubhead .hub-how-body p:last-child{margin-bottom:0}
-.hub-how-body a{color:var(--color-text-info)}
-h1{font-family:var(--font-serif);font-size:clamp(31px,5vw,44px);line-height:1.1;letter-spacing:-0.01em;font-weight:600;margin:14px 0 0;text-wrap:balance}
-.standfirst{font-family:var(--font-serif);font-size:clamp(18px,2.4vw,21px);line-height:1.5;color:var(--color-text-secondary);margin:18px 0 0}
-.article p{font-family:var(--font-serif);font-size:18.5px;line-height:1.68;margin:22px 0 0}
-.article h2{font-size:24px;letter-spacing:-0.015em;font-weight:700;margin:44px 0 0;line-height:1.22;text-wrap:balance}
-.article strong{font-weight:700;color:var(--color-text-primary)}
-.article em{font-style:italic}
-
-.keyfig{margin:28px 0 0;border-top:1px solid var(--color-border-secondary);border-bottom:1px solid var(--color-border-secondary);padding:18px 0;display:flex;gap:24px;flex-wrap:wrap}
-.keyfig .cell{flex:1;min-width:150px}
-.keyfig .n{font-family:var(--font-sans);font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-0.02em;line-height:1}
-.keyfig .n.blue{color:var(--color-text-primary)}
-.keyfig .n.up{color:var(--color-text-primary)}
-.keyfig .n.down{color:var(--color-text-primary)}
-.keyfig .l{font-family:var(--font-sans);font-size:12.5px;color:var(--color-text-secondary);margin-top:9px;line-height:1.4}
-
-figure{margin:32px 0 0}
-.chart{border:1px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);background:var(--color-background-primary);padding:22px 22px 18px;overflow-x:auto}
-.chart .ct{font-family:var(--font-sans);font-size:14px;font-weight:660;letter-spacing:-0.01em;color:var(--color-text-primary)}
-.chart .cs{font-family:var(--font-sans);font-size:12.5px;color:var(--color-text-tertiary);margin-top:4px}
-figcaption{font-family:var(--font-sans);font-size:12.5px;color:var(--color-text-tertiary);margin-top:11px;line-height:1.5}
-.recent td,.recent th{white-space:nowrap}
-.recent td:nth-child(2),.recent th:nth-child(2){text-align:left}
-figcaption a{color:var(--color-text-info)}
-
-.linechart{width:100%;height:auto;margin-top:16px;min-width:420px}
-.linechart .axl{font-family:var(--font-sans);font-size:11px;fill:var(--color-text-tertiary)}
-.linechart .vll{font-family:var(--font-sans);font-size:12px;font-weight:680;fill:var(--color-text-info)}
-
-table{border-collapse:collapse;width:100%;font-family:var(--font-sans);font-size:13.5px;margin-top:16px;min-width:380px}
-th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--color-border-secondary);font-variant-numeric:tabular-nums}
-th:first-child,td:first-child{text-align:left}
-thead th{font-size:12px;color:var(--color-text-tertiary);font-weight:640;border-bottom:1px solid var(--color-border-primary)}
-.up{color:var(--color-text-success)}
-.down{color:var(--color-text-danger)}
-
-.cta{margin:42px 0 0;border:1px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);background:var(--color-background-secondary);padding:24px 26px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.cta .t h3{margin:0;font-family:var(--font-sans);font-size:18px;font-weight:700;letter-spacing:-0.01em}
-.cta .t p{margin:8px 0 0;font-family:var(--font-sans);font-size:14.5px;color:var(--color-text-secondary);max-width:46ch}
-.cta .btn{font-family:var(--font-sans);font-weight:640;font-size:14.5px;color:var(--color-background-primary);background:var(--color-text-primary);padding:12px 20px;border-radius:10px;white-space:nowrap;text-decoration:none;transition:opacity .12s}
-.cta .btn:hover{opacity:.85}
-
-.faq{margin-top:8px}
-.faq .qa{border-top:1px solid var(--color-border-secondary);padding:6px 0 0}
-.tnotes h3,.toolnotes h3{font-family:var(--font-sans);font-size:16px;font-weight:680;margin:24px 0 0;letter-spacing:-0.01em}
-.tnotes ul{margin:10px 0 0;padding-left:1.2em}
-.tnotes li{font-family:var(--font-serif);font-size:17.5px;line-height:1.6;margin:8px 0 0}
-.faq .qa h3{font-family:var(--font-sans);font-size:16px;font-weight:680;margin:18px 0 0;letter-spacing:-0.01em}
-.faq .qa p{margin:8px 0 0;font-size:17px;line-height:1.6}
-
-.related{margin:40px 0 0;border-top:1px solid var(--color-border-secondary);padding:10px 0 0}
-.related h3{font-family:var(--font-sans);font-size:13px;color:var(--color-text-tertiary);margin:18px 0 0}
-.related p{font-family:var(--font-sans);font-size:14.5px;margin:8px 0 0;line-height:1.7}
-.related b{font-weight:600}
-.related a{color:var(--color-text-info);text-decoration:underline;text-underline-offset:2px}
-.related a:hover{text-decoration:underline}
-
-.method{margin:40px 0 0;font-family:var(--font-sans);border:1px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);background:var(--color-background-secondary);padding:20px 22px}
-.method-head{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--color-text-secondary);margin:0 0 12px}
-.method-head svg{width:15px;height:15px;flex-shrink:0;color:var(--color-text-info)}
-.method p{font-size:13px;line-height:1.6;color:var(--color-text-tertiary);margin:0 0 10px}
-.method p:last-child{margin:0}
-.method b{color:var(--color-text-secondary)}
-.method a{color:var(--color-text-info);text-decoration:none}
-.method a:hover{text-decoration:underline}
-.method .rev{font-style:italic}
-.morelink{margin:26px 0 0;font-family:var(--font-sans);font-size:14px;color:var(--color-text-secondary)}
-.morelink a{color:var(--color-text-info);text-decoration:underline;text-underline-offset:2px}
-.morelink a:hover{text-decoration-thickness:2px}
-.nextp{margin-top:34px!important}
-
-.site-footer{border-top:1px solid var(--color-border-secondary);margin-top:3rem}
-.footer-inner{max-width:1000px;margin:0 auto;padding:1.25rem 1.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;justify-content:space-between}
-.footer-brand{font-size:13px;font-weight:600;color:var(--color-text-secondary)}
-.footer-nav{display:flex;gap:16px;flex-wrap:wrap}
-.footer-nav a{font-size:13px;color:var(--color-text-secondary);text-decoration:none;display:inline-block;padding:5px 2px}
-.footer-nav a:hover{color:var(--color-text-primary)}
-.footer-note{font-size:12px;color:var(--color-text-tertiary)}
-</style>
-<style>
-.calc{max-width:760px}
-.calcgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-top:20px}
-@media(max-width:560px){.calcgrid{grid-template-columns:1fr}}
-.field{display:flex;flex-direction:column;gap:6px}
-.field.span{grid-column:1 / -1}
-.field label{font-family:var(--font-sans);font-size:13px;font-weight:600;color:var(--color-text-secondary)}
-.field .hint{font-family:var(--font-sans);font-size:12px;color:var(--color-text-tertiary);font-weight:400}
-.field input[type=number]{font-family:var(--font-sans);font-size:16px;padding:10px 12px;border:1px solid var(--color-border-primary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);width:100%}
-.field input:focus{outline:2px solid var(--color-text-info);outline-offset:-1px}
-.seg{display:inline-flex;border:1px solid var(--color-border-primary);border-radius:var(--border-radius-md);overflow:hidden;font-family:var(--font-sans)}
-.seg button{font-family:inherit;font-size:14px;font-weight:600;padding:9px 16px;border:0;background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer}
-.cta .t h2{margin:0;font-family:var(--font-sans);font-size:18px;font-weight:700;letter-spacing:-0.01em}  /* h2 so headings run h1 -> h2 */
-.seg button.on{background:var(--color-text-primary);color:var(--color-background-primary)}
-.result{margin-top:26px;border:1px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);background:var(--color-background-secondary);padding:24px 26px}
-.result .big{font-family:var(--font-sans);font-size:13px;font-weight:600;color:var(--color-text-secondary);margin:0}
-.result .price{font-family:var(--font-sans);font-size:40px;font-weight:760;letter-spacing:-0.02em;color:var(--color-text-info);margin:6px 0 2px;line-height:1}
-.result .binding{font-family:var(--font-sans);font-size:13px;color:var(--color-text-tertiary)}
-.breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
-@media(max-width:560px){.breakdown{grid-template-columns:1fr 1fr}}
-.breakdown .bk{border-top:1px solid var(--color-border-secondary);padding:12px 0 0}
-.breakdown .bkv{font-family:var(--font-sans);font-size:20px;font-weight:700;letter-spacing:-0.01em}
-.breakdown .bkl{font-family:var(--font-sans);font-size:12px;color:var(--color-text-secondary);margin-top:5px;line-height:1.4}
-.result .warn{font-family:var(--font-sans);font-size:13px;line-height:1.55;color:var(--color-text-danger);margin-top:16px}
-.result .extra{font-family:var(--font-sans);font-size:13px;line-height:1.55;color:var(--color-text-secondary);margin-top:16px}
-.townmatch{margin-top:16px}
-.townmatch .tm-lead{font-family:var(--font-sans);font-size:14px;color:var(--color-text-secondary);line-height:1.6}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.chip-town{font-family:var(--font-sans);font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:20px;text-decoration:none;border:1px solid var(--color-border-primary);color:var(--color-text-secondary);background:var(--color-background-primary)}
-.chip-town:hover{border-color:var(--color-text-primary);color:var(--color-text-primary)}
-.chip-town b{color:var(--color-text-info);font-weight:700}
-.assump{margin:40px 0 0;font-family:var(--font-sans);border:1px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);background:var(--color-background-secondary);padding:20px 22px}
-.assump-head{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--color-text-secondary);margin:0 0 12px}
-.assump-head svg{width:15px;height:15px;flex-shrink:0;color:var(--color-text-info)}
-.assump p{font-size:13px;line-height:1.6;color:var(--color-text-tertiary);margin:0 0 10px}
-.assump p:last-child{margin:0}
-.assump b{color:var(--color-text-secondary)}
-.assump a{color:var(--color-text-info);text-decoration:none}
-.assump a:hover{text-decoration:underline}
-.assump .rev{font-style:italic}
-.assump code{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;background:var(--color-background-secondary);padding:1px 5px;border-radius:4px}
-</style>
+<link rel="preload" href="/assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a><div class="nav"><div class="nav-inner"><a class="nav-brand" href="/"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>SG HDB Resale</a><button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><div class="nav-links" id="nav-links"><a class="nav-link" href="/towns/">Towns</a><a class="nav-link" href="/search">Search</a><a class="nav-link" href="/map">Map</a><a class="nav-link active" href="/calculators">Calculators</a><a class="nav-link" href="/guides/">Guides</a><div class="nav-group"><button type="button" class="nav-link nav-group-btn" aria-haspopup="true" aria-expanded="false">Dashboard<svg class="nav-caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="nav-menu" role="menu"><a class="nav-menu-link" href="/overview" role="menuitem">Overview</a><a class="nav-menu-link" href="/this-year" role="menuitem">This Year</a><a class="nav-menu-link" href="/find-a-flat" role="menuitem">Find a Flat</a><a class="nav-menu-link" href="/analysis-by-town" role="menuitem">Analysis by Town</a><a class="nav-menu-link" href="/by-district" role="menuitem">By District</a><a class="nav-menu-link" href="/insights" role="menuitem">Insights</a></div></div><div class="nav-group"><button type="button" class="nav-link nav-group-btn" aria-haspopup="true" aria-expanded="false">More<svg class="nav-caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="nav-menu" role="menu"><a class="nav-menu-link" href="/this-month" role="menuitem">This Month</a><a class="nav-menu-link" href="/million-dollar-flats" role="menuitem">Million-Dollar Flats</a><a class="nav-menu-link" href="/resale-price-index" role="menuitem">Resale Price Index</a></div></div></div><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme"></button></div></div><main id="main">
-
-<article class="article calc">
-  <div class="hubhead hubhead-top">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">&rsaquo;</span><a href="/#roadmap">Buyer's roadmap</a><span class="sep">&rsaquo;</span><span class="here">Affordability</span></nav>
-</div>
-<div class="kicker">Calculator &middot; Buying</div>
-  <h1>How much HDB flat can you afford?</h1>
-  <p class="standfirst">Enter your numbers and this HDB affordability calculator works out the maximum flat price you
+<a class="skip" href="#main">Skip to content</a><div class="nav"><div class="nav-inner"><a class="nav-brand" href="/">SG HDB Resale</a><button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><div class="nav-links" id="nav-links"><a class="nav-link" href="/towns/">Towns</a><a class="nav-link" href="/search">Search</a><a class="nav-link" href="/map">Map</a><a class="nav-link active" aria-current="page" href="/calculators">Calculators</a><a class="nav-link" href="/guides/">Guides</a><div class="nav-group"><button type="button" class="nav-link nav-group-btn" aria-haspopup="true" aria-expanded="false">Dashboard<svg class="nav-caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="nav-menu" role="menu"><a class="nav-menu-link" href="/overview" role="menuitem">Overview</a><a class="nav-menu-link" href="/this-year" role="menuitem">This Year</a><a class="nav-menu-link" href="/find-a-flat" role="menuitem">Find a Flat</a><a class="nav-menu-link" href="/analysis-by-town" role="menuitem">Analysis by Town</a><a class="nav-menu-link" href="/by-district" role="menuitem">By District</a><a class="nav-menu-link" href="/insights" role="menuitem">Insights</a></div></div><div class="nav-group"><button type="button" class="nav-link nav-group-btn" aria-haspopup="true" aria-expanded="false">More<svg class="nav-caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="nav-menu" role="menu"><a class="nav-menu-link" href="/this-month" role="menuitem">This Month</a><a class="nav-menu-link" href="/million-dollar-flats" role="menuitem">Million-Dollar Flats</a><a class="nav-menu-link" href="/resale-price-index" role="menuitem">Resale Price Index</a></div></div><a class="nav-link" href="/how-this-was-made">How this was made</a></div><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme"></button></div></div><main id="main">
+<div class="w"><div class="top"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/#roadmap">Buyer's roadmap</a><span class="sep">/</span>Affordability</nav>
+<h1>How much HDB flat can you afford?</h1>
+<p class="lede">Enter your numbers and this HDB affordability calculator works out the maximum flat price you
     can support under Singapore's actual loan rules - then shows which towns fit. The price ceiling is the same
     whether you are buying resale or a BTO, so it doubles as a BTO budget check. It is the public formula applied
     to your inputs, not financial advice.</p>
-<div class="hubhead hubhead-body">
-<p class="hub-purpose">Step 4 of the buyer's roadmap: turn a shortlist into a budget you can actually support.</p>
-<details class="hub-how" open>
-<summary>How to read this page</summary>
-<div class="hub-how-body">
-<p>Enter your household income, cash and CPF; the calculator applies HDB&rsquo;s loan rules to work out a price ceiling and which towns fit.</p>
-<p>It&rsquo;s a planning estimate, not loan approval. With a budget in hand, see the monthly repayment in the <a href="/loan-calculator">loan calculator</a>.</p>
+<p class="mut">Step 4 of the buyer's roadmap: turn a shortlist into a budget you can actually support.</p>
+<details class="how"><summary>How to read this page</summary><p>Enter your household income, cash and CPF; the calculator applies HDB&rsquo;s loan rules to work out a price ceiling and which towns fit.</p>
+<p>It&rsquo;s a planning estimate, not loan approval. With a budget in hand, see the monthly repayment in the <a href="/loan-calculator">loan calculator</a>.</p></details>
 </div>
-</details>
-</div>
-
-  <div class="seg" role="group" aria-label="Loan type" style="margin-top:24px">
+<section class="card tool"><div class="tool-in"><div class="seg" role="group" aria-label="Loan type">
     <button type="button" id="seg-hdb" class="on" aria-pressed="true" onclick="setLoan('hdb')">HDB loan</button>
     <button type="button" id="seg-bank" aria-pressed="false" onclick="setLoan('bank')">Bank loan</button>
   </div>
@@ -308,9 +85,7 @@ thead th{font-size:12px;color:var(--color-text-tertiary);font-weight:640;border-
       <label for="rate">Assumed bank interest rate <span class="hint">%, for the illustrative instalment</span></label>
       <input type="number" id="rate" inputmode="decimal" min="0.5" max="6" step="0.1" value="3.5">
     </div>
-  </div>
-
-  <div class="result" id="result" aria-live="polite">
+  </div></div><div class="result" id="result" aria-live="polite">
     <p class="big">Estimated maximum flat price</p>
     <p class="price" id="maxprice">$0</p>
     <p class="binding" id="binding"></p>
@@ -322,14 +97,9 @@ thead th{font-size:12px;color:var(--color-text-tertiary);font-weight:640;border-
     <p class="warn" id="warn" style="display:none"></p>
     <p class="extra" id="extra" style="display:none"></p>
     <div class="townmatch" id="townmatch"></div>
-  </div>
-
-  <p class="nextp">The town list above compares your budget with each town's 4-room median. Open a town for
-    its full breakdown, or enter the same budget in <a href="/find-a-flat">Find a Flat</a> to see recent sales.</p>
-
-<section class="toolnotes">
-  <h2>A worked example</h2>
-  <p>Take a couple in their early thirties with a combined monthly income of $8,000, taking an HDB loan over
+  </div><p class="nextp">The town list above compares your budget with each town's 4-room median. Open a town for
+    its full breakdown, or enter the same budget in <a href="/find-a-flat">Find a Flat</a> to see recent sales.</p></section>
+<section class="sec"><h2>A worked example</h2><div class="bd"><p>Take a couple in their early thirties with a combined monthly income of $8,000, taking an HDB loan over
     25 years. The Mortgage Servicing Ratio caps the repayment at 30% of income, so $2,400 a month. At the
     HDB rate of 2.6%, that supports a loan of about <strong>$529k</strong>. The loan can cover up
     to 75% of the price, so the income limit points to a flat of about $705k, as long as they can
@@ -340,10 +110,8 @@ thead th{font-size:12px;color:var(--color-text-tertiary);font-weight:640;border-
     lower than the test assumes, but the stress rate is what sets the ceiling.</p>
   <p>If their cash and CPF came to only $150,000, the downpayment would become the limit instead: 25% of the
     price has to come from them, so they could stretch to about $600,000 whatever their income allowed. The
-    calculator shows which of the two limits applies to you.</p>
-
-  <h2>Common questions</h2>
-  <h3>Should I borrow the maximum?</h3>
+    calculator shows which of the two limits applies to you.</p></div></section>
+<section class="sec"><h2>Common questions</h2><div class="bd"><h3>Should I borrow the maximum?</h3>
   <p>The maximum is what the rules allow, not what is comfortable. It leaves no room for a rate rise on a bank
     loan, a drop in income or a new child. Many buyers aim for a repayment well under the 30% cap and keep six
     months of expenses aside after the downpayment.</p>
@@ -355,21 +123,18 @@ thead th{font-size:12px;color:var(--color-text-tertiary);font-weight:640;border-
   <h3>Where do grants fit in?</h3>
   <p>Grants go into your CPF and count towards the downpayment, so they raise what your cash and CPF can cover.
     Check what you qualify for with the <a href="/grants">grant checker</a> and add it to your CPF figure
-    above.</p>
-</section>
-
-  <aside class="assump">
-    <div class="assump-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>How this is calculated</span></div>
+    above.</p></div></section>
+<section class="sec"><h2>How this is calculated</h2><div class="bd"><div class="src">
     <p>The tool applies Singapore's public housing-finance rules as of 2026 - verify current figures with HDB and your bank, as rules and rates change.</p>
     <p><b>HDB loan:</b> interest <code>2.6%</code>, up to <code>75%</code> loan-to-value, capped by the Mortgage Servicing Ratio (repayment &le; <code>30%</code> of gross income), tenure up to 25 years.</p>
     <p><b>Bank loan:</b> qualified at the <code>4%</code> stress rate against both the MSR (<code>30%</code>) and the Total Debt Servicing Ratio (all debts &le; <code>55%</code> of income), up to <code>75%</code> loan-to-value with a minimum <code>5%</code> cash downpayment, tenure up to 30 years. Tenure is also capped so the loan ends by age 65.</p>
     <p>The maximum price is the lower of what your income supports and what your cash + CPF can cover as downpayment. The illustrative monthly instalment uses 2.6% (HDB) or your assumed rate (bank). Town budget-match uses each town's median 4-room resale price over the latest 12 months (through December 2026); a median means about half of recent 4-room sales were below it.</p>
     <p>Figures are estimates, not an offer of credit or financial advice. Data: data.gov.sg.</p>
     <p class="rev">Rules last reviewed 2026-08-14.</p>
-  </aside>
+  </div></div></section>
+<section class="sec"><h2>Where to look next</h2><div class="bd"><p><a href="/loan-calculator">Loan repayment calculator</a> &middot; <a href="/guides/buying-costs">what a resale flat costs to buy</a></p></div></section>
+</div>
 
-  <p class="morelink">Related: <a href="/loan-calculator">loan repayment calculator</a> &middot; <a href="/guides/buying-costs">what a resale flat costs to buy</a></p>
-</article>
 
 <script>
 var TOWNS = {"Ang Mo Kio":{"med":615000,"slug":"ang-mo-kio"},"Bedok":{"med":593000,"slug":"bedok"},"Bishan":{"med":788000,"slug":"bishan"},"Bukit Batok":{"med":620000,"slug":"bukit-batok"},"Bukit Merah":{"med":938000,"slug":"bukit-merah"},"Bukit Panjang":{"med":568444,"slug":"bukit-panjang"},"Bukit Timah":{"med":925000,"slug":"bukit-timah"},"Central Area":{"med":1160000,"slug":"central-area"},"Choa Chu Kang":{"med":553250,"slug":"choa-chu-kang"},"Clementi":{"med":782000,"slug":"clementi"},"Geylang":{"med":752888,"slug":"geylang"},"Hougang":{"med":616000,"slug":"hougang"},"Jurong East":{"med":546500,"slug":"jurong-east"},"Jurong West":{"med":530000,"slug":"jurong-west"},"Kallang/Whampoa":{"med":901500,"slug":"kallang-whampoa"},"Marine Parade":{"med":630000,"slug":"marine-parade"},"Pasir Ris":{"med":634000,"slug":"pasir-ris"},"Punggol":{"med":680000,"slug":"punggol"},"Queenstown":{"med":1050000,"slug":"queenstown"},"Sembawang":{"med":600000,"slug":"sembawang"},"Sengkang":{"med":641444,"slug":"sengkang"},"Serangoon":{"med":650000,"slug":"serangoon"},"Tampines":{"med":670000,"slug":"tampines"},"Toa Payoh":{"med":1020000,"slug":"toa-payoh"},"Woodlands":{"med":545000,"slug":"woodlands"},"Yishun":{"med":550000,"slug":"yishun"}};
@@ -497,9 +262,9 @@ calc();
 </script>
 
 </main><footer class="site-footer"><div class="footer-inner">
-  <span class="footer-brand">SG HDB Resale</span>
-  <nav class="footer-nav"><a href="/towns/">Towns</a><a href="/guides/">Guides</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav>
-  <span class="footer-note">Data: data.gov.sg &amp; OneMap</span>
+<div><p>Source: data.gov.sg resale records, OneMap locations, URA boundaries. Data downloaded 20 December 2026.</p>
+<p>Not affiliated with HDB. Past sales, not a valuation or financial advice.</p></div>
+<nav class="footer-nav" aria-label="Footer"><a href="/about">About</a><a href="/how-this-was-made">How this was made</a><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav>
 </div></footer>
 <script>window.goatcounter={no_onload:location.hostname==='localhost'};</script>
 <script data-goatcounter="https://sghdbresale.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

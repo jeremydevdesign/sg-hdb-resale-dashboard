@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1c1c1a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#152636" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="HDB Resale">
@@ -34,252 +34,60 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257747517291345" crossorigin="anonymous"></script>
 <title>HDB Resale Prices by Town - SG HDB Resale</title>
 <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-<style>
-:root{
-  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --font-serif:"Iowan Old Style","Palatino Linotype",Palatino,"Georgia",serif;
-  --color-background-primary:#fff;--color-background-secondary:#f5f5f4;--color-background-info:#eef4fb;
-  --color-text-primary:#1a1a1a;--color-text-secondary:#6b6b6b;--color-text-tertiary:#6f6f6f;
-  --color-text-info:#2c6cb0;--color-text-success:#0f6e56;--color-text-danger:#993c1d;
-  --color-border-primary:#d4d4d4;--color-border-secondary:#e0e0e0;--color-border-tertiary:#ececec;
-  --border-radius-md:10px;--border-radius-lg:14px;
-}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --color-background-primary:#1c1c1a;--color-background-secondary:#2a2a28;--color-background-info:#1e2a38;
-  --color-text-primary:#f5f5f3;--color-text-secondary:#a8a8a4;--color-text-tertiary:#949490;
-  --color-text-info:#6aa9e0;--color-text-success:#4cc4a0;--color-text-danger:#e08a6a;
-  --color-border-primary:#3a3a38;--color-border-secondary:#333331;--color-border-tertiary:#2c2c2a;
-}}
-:root[data-theme="dark"]{
-  --color-background-primary:#1c1c1a;--color-background-secondary:#2a2a28;--color-background-info:#1e2a38;
-  --color-text-primary:#f5f5f3;--color-text-secondary:#a8a8a4;--color-text-tertiary:#949490;
-  --color-text-info:#6aa9e0;--color-text-success:#4cc4a0;--color-text-danger:#e08a6a;
-  --color-border-primary:#3a3a38;--color-border-secondary:#333331;--color-border-tertiary:#2c2c2a;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans)}
-.tnum{font-variant-numeric:tabular-nums}
-
-.nav{position:sticky;top:0;z-index:50;background:var(--color-background-primary);border-bottom:1px solid var(--color-border-secondary);box-shadow:0 1px 0 rgba(0,0,0,0.02)}
-.nav-inner{max-width:1000px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:58px;justify-content:space-between}
-.nav-brand{font-size:13px;font-weight:600;color:var(--color-text-primary);white-space:nowrap;display:flex;align-items:center;gap:7px;text-decoration:none}
-.nav-brand svg{flex-shrink:0}
-.nav-link{font-size:13px;font-weight:500;padding:8px 15px;border-radius:8px;color:var(--color-text-secondary);text-decoration:none;white-space:nowrap;transition:all .12s;border:1px solid transparent}
-.nav-link:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
-.nav-link.active{background:var(--color-text-primary);color:var(--color-background-primary)}
-/*NAVDROPDOWN*/
-.nav-group{position:relative;display:inline-flex}
-.nav-group-btn{font-family:inherit;cursor:pointer;background:transparent;display:inline-flex;align-items:center;gap:5px}
-.nav-caret{opacity:.65;transition:transform .15s}
-.nav-group[data-open="true"] .nav-caret{transform:rotate(180deg)}
-.nav-menu{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:196px;background:var(--color-background-primary);border:1px solid var(--color-border-primary);border-radius:var(--border-radius-md);box-shadow:0 8px 28px rgba(0,0,0,.14);padding:6px;z-index:60}.nav-group[data-open="true"] .nav-menu::before{content:"";position:absolute;left:0;right:0;top:-6px;height:6px}
-.nav-group[data-open="true"] .nav-menu{display:block}
-.nav-menu-link{display:block;font-size:13px;font-weight:500;padding:8px 12px;border-radius:6px;color:var(--color-text-secondary);text-decoration:none;white-space:nowrap;border:1px solid transparent}
-.nav-menu-link:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
-.nav-menu-link.active{color:var(--color-text-primary);font-weight:640;background:var(--color-background-secondary)}
-.nav-toggle{display:none;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:1px solid var(--color-border-secondary);background:transparent;border-radius:8px;color:var(--color-text-secondary);cursor:pointer;transition:background .12s,color .12s,border-color .12s}
-.nav-toggle:hover{background:var(--color-background-secondary);color:var(--color-text-primary);border-color:var(--color-border-primary)}
-.nav-toggle svg{display:block}
-.nav-links{display:contents}
-@media(max-width:900px){
-.nav-inner{flex-wrap:nowrap;min-height:54px;padding:8px 1rem;gap:8px}
-.nav-brand{margin-right:auto}
-.nav-toggle{display:inline-flex}
-.nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;background:var(--color-background-primary);border-bottom:1px solid var(--color-border-secondary);box-shadow:0 10px 28px rgba(0,0,0,.14);padding:8px 1rem 12px;max-height:calc(100vh - 54px);overflow-y:auto}
-.nav[data-menu-open="true"] .nav-links{display:flex}
-.nav-links .nav-link{width:100%;box-sizing:border-box;text-align:left;font-size:14px;padding:11px 12px}
-.nav-links .nav-link.active{background:var(--color-text-primary);color:var(--color-background-primary)}
-.nav-group{display:block;width:100%;position:static}
-.nav-links .nav-group-btn{width:100%;justify-content:flex-start;font-size:12px;font-weight:700;color:var(--color-text-tertiary);padding:14px 12px 4px;cursor:default}
-.nav-links .nav-group-btn.active{background:transparent;color:var(--color-text-tertiary)}
-.nav-caret{display:none}
-.nav-menu{display:block;position:static;border:none;box-shadow:none;padding:0;min-width:0;background:transparent}
-.nav-group[data-open="true"] .nav-menu::before{display:none}
-.nav-menu-link{padding:10px 12px 10px 22px;font-size:14px}
-}
-.theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:1px solid var(--color-border-secondary);background:transparent;border-radius:8px;color:var(--color-text-secondary);cursor:pointer;transition:background .12s,color .12s,border-color .12s}
-.nav-toggle,.theme-toggle{position:relative}.nav-toggle::after,.theme-toggle::after{content:"";position:absolute;inset:-7px}.skip{position:absolute;left:-9999px;top:8px;z-index:200;padding:8px 12px;border-radius:8px;background:var(--color-background-primary);color:var(--color-text-primary);border:1px solid var(--color-border-primary)}.skip:focus{left:8px}.nav-brand{text-decoration:none}
-/*MEASURE*/.method p,aside.method p,figcaption,.about-data p,.hub-how p,.assump p,.chart-note,.note,.foot,.coverage{max-width:72ch}
-.theme-toggle:hover{background:var(--color-background-secondary);color:var(--color-text-primary);border-color:var(--color-border-primary)}
-.theme-toggle svg{width:17px;height:17px;display:block}
-
-a{color:var(--color-text-info)}
-
-.article{max-width:720px;margin:0 auto;padding:0 1.5rem}
-.kicker{margin-top:2.5rem;font-size:14px;font-weight:500;color:var(--color-text-tertiary)}
-.crumbs{margin-top:1.5rem;font-size:13px;color:var(--color-text-tertiary)}
-.crumbs a{color:var(--color-text-secondary);text-decoration:none}
-.crumbs a:hover{text-decoration:underline}
-.hubhead{margin:0 0 18px}
-.hubhead.hubhead-top{margin:0}
-.hubhead.hubhead-body{margin-top:14px}
-.crumbs{font-size:12px;color:var(--color-text-tertiary);margin:0 0 11px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.crumbs a{color:var(--color-text-secondary);text-decoration:none}
-.crumbs a:hover{color:var(--color-text-info);text-decoration:underline}
-.crumbs .sep{opacity:.45}
-.crumbs .here{color:var(--color-text-primary);font-weight:500}
-.hubhead .hub-purpose{font-size:14.5px;line-height:1.5;color:var(--color-text-secondary);margin:0 0 12px;max-width:66ch}
-.hub-how{background:var(--color-background-info);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:0 14px;margin:0}
-.hub-how>summary{list-style:none;cursor:pointer;font-size:12px;font-weight:600;color:var(--color-text-info);padding:11px 0;display:flex;align-items:center;gap:8px}
-.hub-how>summary::-webkit-details-marker{display:none}
-.hub-how>summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
-.hub-how[open]>summary::after{transform:rotate(45deg)}
-.hub-how-body{padding:0 0 13px;color:var(--color-text-secondary);max-width:66ch}
-.hubhead .hub-how-body p{font-size:13.5px;line-height:1.55;margin:0 0 8px}
-.hubhead .hub-how-body p:last-child{margin-bottom:0}
-.hub-how-body a{color:var(--color-text-info)}
-h1{font-family:var(--font-serif);font-size:clamp(31px,5vw,44px);line-height:1.1;letter-spacing:-0.01em;font-weight:600;margin:14px 0 0;text-wrap:balance}
-.standfirst{font-family:var(--font-serif);font-size:clamp(18px,2.4vw,21px);line-height:1.5;color:var(--color-text-secondary);margin:18px 0 0}
-.article p{font-family:var(--font-serif);font-size:18.5px;line-height:1.68;margin:22px 0 0}
-.article h2{font-size:24px;letter-spacing:-0.015em;font-weight:700;margin:44px 0 0;line-height:1.22;text-wrap:balance}
-.article strong{font-weight:700;color:var(--color-text-primary)}
-.article em{font-style:italic}
-
-.keyfig{margin:28px 0 0;border-top:1px solid var(--color-border-secondary);border-bottom:1px solid var(--color-border-secondary);padding:18px 0;display:flex;gap:24px;flex-wrap:wrap}
-.keyfig .cell{flex:1;min-width:150px}
-.keyfig .n{font-family:var(--font-sans);font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-0.02em;line-height:1}
-.keyfig .n.blue{color:var(--color-text-primary)}
-.keyfig .n.up{color:var(--color-text-primary)}
-.keyfig .n.down{color:var(--color-text-primary)}
-.keyfig .l{font-family:var(--font-sans);font-size:12.5px;color:var(--color-text-secondary);margin-top:9px;line-height:1.4}
-
-figure{margin:32px 0 0}
-.chart{border:1px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);background:var(--color-background-primary);padding:22px 22px 18px;overflow-x:auto}
-.chart .ct{font-family:var(--font-sans);font-size:14px;font-weight:660;letter-spacing:-0.01em;color:var(--color-text-primary)}
-.chart .cs{font-family:var(--font-sans);font-size:12.5px;color:var(--color-text-tertiary);margin-top:4px}
-figcaption{font-family:var(--font-sans);font-size:12.5px;color:var(--color-text-tertiary);margin-top:11px;line-height:1.5}
-.recent td,.recent th{white-space:nowrap}
-.recent td:nth-child(2),.recent th:nth-child(2){text-align:left}
-figcaption a{color:var(--color-text-info)}
-
-.linechart{width:100%;height:auto;margin-top:16px;min-width:420px}
-.linechart .axl{font-family:var(--font-sans);font-size:11px;fill:var(--color-text-tertiary)}
-.linechart .vll{font-family:var(--font-sans);font-size:12px;font-weight:680;fill:var(--color-text-info)}
-
-table{border-collapse:collapse;width:100%;font-family:var(--font-sans);font-size:13.5px;margin-top:16px;min-width:380px}
-th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--color-border-secondary);font-variant-numeric:tabular-nums}
-th:first-child,td:first-child{text-align:left}
-thead th{font-size:12px;color:var(--color-text-tertiary);font-weight:640;border-bottom:1px solid var(--color-border-primary)}
-.up{color:var(--color-text-success)}
-.down{color:var(--color-text-danger)}
-
-.cta{margin:42px 0 0;border:1px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);background:var(--color-background-secondary);padding:24px 26px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.cta .t h3{margin:0;font-family:var(--font-sans);font-size:18px;font-weight:700;letter-spacing:-0.01em}
-.cta .t p{margin:8px 0 0;font-family:var(--font-sans);font-size:14.5px;color:var(--color-text-secondary);max-width:46ch}
-.cta .btn{font-family:var(--font-sans);font-weight:640;font-size:14.5px;color:var(--color-background-primary);background:var(--color-text-primary);padding:12px 20px;border-radius:10px;white-space:nowrap;text-decoration:none;transition:opacity .12s}
-.cta .btn:hover{opacity:.85}
-
-.faq{margin-top:8px}
-.faq .qa{border-top:1px solid var(--color-border-secondary);padding:6px 0 0}
-.tnotes h3,.toolnotes h3{font-family:var(--font-sans);font-size:16px;font-weight:680;margin:24px 0 0;letter-spacing:-0.01em}
-.tnotes ul{margin:10px 0 0;padding-left:1.2em}
-.tnotes li{font-family:var(--font-serif);font-size:17.5px;line-height:1.6;margin:8px 0 0}
-.faq .qa h3{font-family:var(--font-sans);font-size:16px;font-weight:680;margin:18px 0 0;letter-spacing:-0.01em}
-.faq .qa p{margin:8px 0 0;font-size:17px;line-height:1.6}
-
-.related{margin:40px 0 0;border-top:1px solid var(--color-border-secondary);padding:10px 0 0}
-.related h3{font-family:var(--font-sans);font-size:13px;color:var(--color-text-tertiary);margin:18px 0 0}
-.related p{font-family:var(--font-sans);font-size:14.5px;margin:8px 0 0;line-height:1.7}
-.related b{font-weight:600}
-.related a{color:var(--color-text-info);text-decoration:underline;text-underline-offset:2px}
-.related a:hover{text-decoration:underline}
-
-.method{margin:40px 0 0;font-family:var(--font-sans);border:1px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);background:var(--color-background-secondary);padding:20px 22px}
-.method-head{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--color-text-secondary);margin:0 0 12px}
-.method-head svg{width:15px;height:15px;flex-shrink:0;color:var(--color-text-info)}
-.method p{font-size:13px;line-height:1.6;color:var(--color-text-tertiary);margin:0 0 10px}
-.method p:last-child{margin:0}
-.method b{color:var(--color-text-secondary)}
-.method a{color:var(--color-text-info);text-decoration:none}
-.method a:hover{text-decoration:underline}
-.method .rev{font-style:italic}
-.morelink{margin:26px 0 0;font-family:var(--font-sans);font-size:14px;color:var(--color-text-secondary)}
-.morelink a{color:var(--color-text-info);text-decoration:underline;text-underline-offset:2px}
-.morelink a:hover{text-decoration-thickness:2px}
-.nextp{margin-top:34px!important}
-
-.site-footer{border-top:1px solid var(--color-border-secondary);margin-top:3rem}
-.footer-inner{max-width:1000px;margin:0 auto;padding:1.25rem 1.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;justify-content:space-between}
-.footer-brand{font-size:13px;font-weight:600;color:var(--color-text-secondary)}
-.footer-nav{display:flex;gap:16px;flex-wrap:wrap}
-.footer-nav a{font-size:13px;color:var(--color-text-secondary);text-decoration:none;display:inline-block;padding:5px 2px}
-.footer-nav a:hover{color:var(--color-text-primary)}
-.footer-note{font-size:12px;color:var(--color-text-tertiary)}
-</style>
-<style>
-.towntable tr{cursor:pointer}
-.towntable td a{color:var(--color-text-info);text-decoration:none;font-weight:600}
-.up{color:var(--color-text-success)}.down{color:var(--color-text-danger)}
-.keyfig .n.up{color:var(--color-text-success)}.keyfig .n.down{color:var(--color-text-danger)}
-</style>
+<link rel="preload" href="/assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a><div class="nav"><div class="nav-inner"><a class="nav-brand" href="/"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>SG HDB Resale</a><button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><div class="nav-links" id="nav-links"><a class="nav-link active" href="/towns/">Towns</a><a class="nav-link" href="/search">Search</a><a class="nav-link" href="/map">Map</a><a class="nav-link" href="/calculators">Calculators</a><a class="nav-link" href="/guides/">Guides</a><div class="nav-group"><button type="button" class="nav-link nav-group-btn" aria-haspopup="true" aria-expanded="false">Dashboard<svg class="nav-caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="nav-menu" role="menu"><a class="nav-menu-link" href="/overview" role="menuitem">Overview</a><a class="nav-menu-link" href="/this-year" role="menuitem">This Year</a><a class="nav-menu-link" href="/find-a-flat" role="menuitem">Find a Flat</a><a class="nav-menu-link" href="/analysis-by-town" role="menuitem">Analysis by Town</a><a class="nav-menu-link" href="/by-district" role="menuitem">By District</a><a class="nav-menu-link" href="/insights" role="menuitem">Insights</a></div></div><div class="nav-group"><button type="button" class="nav-link nav-group-btn" aria-haspopup="true" aria-expanded="false">More<svg class="nav-caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="nav-menu" role="menu"><a class="nav-menu-link" href="/this-month" role="menuitem">This Month</a><a class="nav-menu-link" href="/million-dollar-flats" role="menuitem">Million-Dollar Flats</a><a class="nav-menu-link" href="/resale-price-index" role="menuitem">Resale Price Index</a></div></div></div><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme"></button></div></div><main id="main">
+<a class="skip" href="#main">Skip to content</a><div class="nav"><div class="nav-inner"><a class="nav-brand" href="/">SG HDB Resale</a><button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><div class="nav-links" id="nav-links"><a class="nav-link active" aria-current="page" href="/towns/">Towns</a><a class="nav-link" href="/search">Search</a><a class="nav-link" href="/map">Map</a><a class="nav-link" href="/calculators">Calculators</a><a class="nav-link" href="/guides/">Guides</a><div class="nav-group"><button type="button" class="nav-link nav-group-btn" aria-haspopup="true" aria-expanded="false">Dashboard<svg class="nav-caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="nav-menu" role="menu"><a class="nav-menu-link" href="/overview" role="menuitem">Overview</a><a class="nav-menu-link" href="/this-year" role="menuitem">This Year</a><a class="nav-menu-link" href="/find-a-flat" role="menuitem">Find a Flat</a><a class="nav-menu-link" href="/analysis-by-town" role="menuitem">Analysis by Town</a><a class="nav-menu-link" href="/by-district" role="menuitem">By District</a><a class="nav-menu-link" href="/insights" role="menuitem">Insights</a></div></div><div class="nav-group"><button type="button" class="nav-link nav-group-btn" aria-haspopup="true" aria-expanded="false">More<svg class="nav-caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="nav-menu" role="menu"><a class="nav-menu-link" href="/this-month" role="menuitem">This Month</a><a class="nav-menu-link" href="/million-dollar-flats" role="menuitem">Million-Dollar Flats</a><a class="nav-menu-link" href="/resale-price-index" role="menuitem">Resale Price Index</a></div></div><a class="nav-link" href="/how-this-was-made">How this was made</a></div><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme"></button></div></div><main id="main">
 
-<article class="article" style="max-width:820px">
-  <div class="hubhead hubhead-top">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">&rsaquo;</span><a href="/#roadmap">Buyer's roadmap</a><span class="sep">&rsaquo;</span><span class="here">Towns</span></nav>
-</div>
-<div class="kicker">Town prices</div>
-  <h1>HDB Resale Prices by Town</h1>
-  <p class="standfirst">Median resale prices for every HDB town in Singapore, from the public transaction
+<div class="w"><div class="top"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/#roadmap">Buyer's roadmap</a><span class="sep">/</span>Towns</nav>
+<h1>HDB Resale Prices by Town</h1>
+<p class="lede">Median resale prices for every HDB town in Singapore, from the public transaction
     record. Tap a town for its full breakdown by flat type, price trend and near-MRT premium.</p>
-<div class="hubhead hubhead-body">
-<p class="hub-purpose">Step 3 of the buyer's roadmap: price is mostly about place - compare all 26 towns, then open the ones you like.</p>
-<details class="hub-how" open>
-<summary>How to read this page</summary>
-<div class="hub-how-body">
-<p>The table ranks towns by 4-room $psf; open any town for its full breakdown. Lease-adjusted $psf compares older and newer flats on a fairer footing.</p>
-<p>Medians describe past sales in a town, not a valuation for one flat. Once you&rsquo;ve shortlisted, check what fits in <a href="/affordability">Affordability</a>.</p>
+<p class="mut">Step 3 of the buyer's roadmap: price is mostly about place - compare all 26 towns, then open the ones you like.</p>
+<details class="how"><summary>How to read this page</summary><p>The table ranks towns by 4-room $psf; open any town for its full breakdown. Lease-adjusted $psf compares older and newer flats on a fairer footing.</p>
+<p>Medians describe past sales in a town, not a valuation for one flat. Once you&rsquo;ve shortlisted, check what fits in <a href="/affordability">Affordability</a>.</p></details>
 </div>
-</details>
-</div>
+<section class="sec"><h2>Every town, ranked by <span class="nb">4-room</span> resale price</h2><div class="bd"><p>4-room used for a like-for-like ranking · Jan 2026 – Dec 2026</p>
+  <table class="bx ti">
+    <thead><tr><th class="c1">Town</th><th class="c2">4-room median</th><th class="c4"><div class="scale"><span style="left:17.86%">$600k</span><span class=al5 style="left:35.71%">$800k</span><span style="left:53.57%">$1M</span><span class=al5 style="left:71.43%">$1.2M</span><span style="left:89.29%">$1.4M</span></div></th><th class="cr">Estate</th><th class="cr">Median (all)</th><th class="cx">YoY</th><th class="cx">Sales</th></tr></thead>
+    <tbody>
+<tr><th scope="row" class="c1"><a href="/towns/central-area">Central Area</a><small>Mature. All flat types: $772,944, +26.3% on the year, 184 sales</small></th><td class="c2">$1,160,000</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:20.54%;right:5.36%"></i><i class="b c4" style="left:33.93%;right:14.29%"></i><i class="m" style="left:67.86%"></i></div></td><td class="cr">Mature</td><td class="cr">$772,944</td><td class="cx up">+26.3%</td><td class="cx">184</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/queenstown">Queenstown</a><small>Mature. All flat types: $860,000, +5.5% on the year, 813 sales</small></th><td class="c2">$1,050,000</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:37.95%;right:27.68%"></i><i class="b c4" style="left:48.66%;right:33.04%"></i><i class="m" style="left:58.04%"></i></div></td><td class="cr">Mature</td><td class="cr">$860,000</td><td class="cx up">+5.5%</td><td class="cx">813</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/toa-payoh">Toa Payoh</a><small>Mature. All flat types: $828,000, +5.5% on the year, 1,022 sales</small></th><td class="c2">$1,020,000</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:20.54%;right:32.14%"></i><i class="b c4" style="left:43.57%;right:37.50%"></i><i class="m" style="left:55.36%"></i></div></td><td class="cr">Mature</td><td class="cr">$828,000</td><td class="cx up">+5.5%</td><td class="cx">1,022</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/bukit-merah">Bukit Merah</a><small>Mature. All flat types: $795,000, +1.3% on the year, 933 sales</small></th><td class="c2">$938,000</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:16.96%;right:33.93%"></i><i class="b c3" style="left:31.25%;right:43.75%"></i><i class="m" style="left:48.04%"></i></div></td><td class="cr">Mature</td><td class="cr">$795,000</td><td class="cx up">+1.3%</td><td class="cx">933</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/bukit-timah">Bukit Timah</a><small>Mature. All flat types: $980,000, +1.8% on the year, 61 sales</small></th><td class="c2">$925,000</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:22.32%;right:49.29%"></i><i class="b c3" style="left:41.07%;right:50.45%"></i><i class="m" style="left:46.88%"></i></div></td><td class="cr">Mature</td><td class="cr">$980,000</td><td class="cx up">+1.8%</td><td class="cx">61</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/kallang-whampoa">Kallang/Whampoa</a><small>Mature. All flat types: $738,000, +4.1% on the year, 758 sales</small></th><td class="c2">$901,500</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:15.08%;right:32.14%"></i><i class="b c3" style="left:27.23%;right:42.86%"></i><i class="m" style="left:44.78%"></i></div></td><td class="cr">Mature</td><td class="cr">$738,000</td><td class="cx up">+4.1%</td><td class="cx">758</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/bishan">Bishan</a><small>Mature. All flat types: $850,000, +0.1% on the year, 446 sales</small></th><td class="c2">$788,000</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:21.43%;right:54.02%"></i><i class="b c2" style="left:27.86%;right:59.82%"></i><i class="m" style="left:34.64%"></i></div></td><td class="cr">Mature</td><td class="cr">$850,000</td><td class="cx up">+0.1%</td><td class="cx">446</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/clementi">Clementi</a><small>Mature. All flat types: $619,000, +4.9% on the year, 512 sales</small></th><td class="c2">$782,000</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:11.16%;right:32.14%"></i><i class="b c2" style="left:16.96%;right:47.23%"></i><i class="m" style="left:34.11%"></i></div></td><td class="cr">Mature</td><td class="cr">$619,000</td><td class="cx up">+4.9%</td><td class="cx">512</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/geylang">Geylang</a><small>Mature. All flat types: $610,000, +7.0% on the year, 627 sales</small></th><td class="c2">$752,888</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:12.14%;right:44.56%"></i><i class="b c2" style="left:17.68%;right:50.45%"></i><i class="m" style="left:31.51%"></i></div></td><td class="cr">Mature</td><td class="cr">$610,000</td><td class="cx up">+7.0%</td><td class="cx">627</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/punggol">Punggol</a><small>Non-mature. All flat types: $675,000, +0.4% on the year, 1,720 sales</small></th><td class="c2">$680,000</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:17.68%;right:66.52%"></i><i class="b c2" style="left:20.98%;right:70.54%"></i><i class="m" style="left:25.00%"></i></div></td><td class="cr">Non-mature</td><td class="cr">$675,000</td><td class="cx up">+0.4%</td><td class="cx">1,720</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/tampines">Tampines</a><small>Mature. All flat types: $727,500, +2.5% on the year, 2,114 sales</small></th><td class="c2">$670,000</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:16.33%;right:63.39%"></i><i class="b c2" style="left:19.64%;right:67.41%"></i><i class="m" style="left:24.11%"></i></div></td><td class="cr">Mature</td><td class="cr">$727,500</td><td class="cx up">+2.5%</td><td class="cx">2,114</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/serangoon">Serangoon</a><small>Mature. All flat types: $670,000, +0.0% on the year, 389 sales</small></th><td class="c2">$650,000</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:13.39%;right:59.82%"></i><i class="b c2" style="left:17.86%;right:71.88%"></i><i class="m" style="left:22.32%"></i></div></td><td class="cr">Mature</td><td class="cr">$670,000</td><td class="cx up">+0.0%</td><td class="cx">389</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/sengkang">Sengkang</a><small>Non-mature. All flat types: $660,000, -0.1% on the year, 1,727 sales</small></th><td class="c2">$641,444</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:14.29%;right:67.14%"></i><i class="b c1" style="left:16.96%;right:74.11%"></i><i class="m" style="left:21.56%"></i></div></td><td class="cr">Non-mature</td><td class="cr">$660,000</td><td class="cx down">-0.1%</td><td class="cx">1,727</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/pasir-ris">Pasir Ris</a><small>Mature. All flat types: $735,000, +2.9% on the year, 751 sales</small></th><td class="c2">$634,000</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:16.96%;right:66.88%"></i><i class="b c1" style="left:18.75%;right:75.45%"></i><i class="m" style="left:20.89%"></i></div></td><td class="cr">Mature</td><td class="cr">$735,000</td><td class="cx up">+2.9%</td><td class="cx">751</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/marine-parade">Marine Parade</a><small>Mature. All flat types: $556,500, +3.1% on the year, 138 sales</small></th><td class="c2">$630,000</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:13.39%;right:74.29%"></i><i class="b c1" style="left:16.79%;right:76.07%"></i><i class="m" style="left:20.54%"></i></div></td><td class="cr">Mature</td><td class="cr">$556,500</td><td class="cx up">+3.1%</td><td class="cx">138</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/bukit-batok">Bukit Batok</a><small>Non-mature. All flat types: $618,000, +3.0% on the year, 1,382 sales</small></th><td class="c2">$620,000</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:7.32%;right:70.54%"></i><i class="b c1" style="left:12.05%;right:74.55%"></i><i class="m" style="left:19.64%"></i></div></td><td class="cr">Non-mature</td><td class="cr">$618,000</td><td class="cx up">+3.0%</td><td class="cx">1,382</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/hougang">Hougang</a><small>Non-mature. All flat types: $631,044, +2.6% on the year, 1,262 sales</small></th><td class="c2">$616,000</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:11.25%;right:68.75%"></i><i class="b c1" style="left:14.73%;right:75.00%"></i><i class="m" style="left:19.29%"></i></div></td><td class="cr">Non-mature</td><td class="cr">$631,044</td><td class="cx up">+2.6%</td><td class="cx">1,262</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/ang-mo-kio">Ang Mo Kio</a><small>Mature. All flat types: $520,000, +4.2% on the year, 884 sales</small></th><td class="c2">$615,000</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:9.82%;right:41.96%"></i><i class="b c1" style="left:12.50%;right:48.93%"></i><i class="m" style="left:19.20%"></i></div></td><td class="cr">Mature</td><td class="cr">$520,000</td><td class="cx up">+4.2%</td><td class="cx">884</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/sembawang">Sembawang</a><small>Non-mature. All flat types: $600,000, -3.2% on the year, 861 sales</small></th><td class="c2">$600,000</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:10.71%;right:71.88%"></i><i class="b c1" style="left:12.95%;right:76.34%"></i><i class="m" style="left:17.86%"></i></div></td><td class="cr">Non-mature</td><td class="cr">$600,000</td><td class="cx down">-3.2%</td><td class="cx">861</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/bedok">Bedok</a><small>Mature. All flat types: $556,388, +1.5% on the year, 1,362 sales</small></th><td class="c2">$593,000</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:8.04%;right:48.85%"></i><i class="b c1" style="left:11.16%;right:61.35%"></i><i class="m" style="left:17.23%"></i></div></td><td class="cr">Mature</td><td class="cr">$556,388</td><td class="cx up">+1.5%</td><td class="cx">1,362</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/bukit-panjang">Bukit Panjang</a><small>Non-mature. All flat types: $618,000, +1.3% on the year, 802 sales</small></th><td class="c2">$568,444</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:7.59%;right:74.92%"></i><i class="b c1" style="left:10.71%;right:79.64%"></i><i class="m" style="left:15.04%"></i></div></td><td class="cr">Non-mature</td><td class="cr">$618,000</td><td class="cx up">+1.3%</td><td class="cx">802</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/choa-chu-kang">Choa Chu Kang</a><small>Non-mature. All flat types: $590,000, -0.5% on the year, 1,045 sales</small></th><td class="c2">$553,250</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:8.84%;right:79.82%"></i><i class="b c1" style="left:10.79%;right:82.96%"></i><i class="m" style="left:13.68%"></i></div></td><td class="cr">Non-mature</td><td class="cr">$590,000</td><td class="cx down">-0.5%</td><td class="cx">1,045</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/yishun">Yishun</a><small>Non-mature. All flat types: $535,000, -2.2% on the year, 1,577 sales</small></th><td class="c2">$550,000</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:6.07%;right:79.64%"></i><i class="b c1" style="left:9.10%;right:82.59%"></i><i class="m" style="left:13.39%"></i></div></td><td class="cr">Non-mature</td><td class="cr">$535,000</td><td class="cx down">-2.2%</td><td class="cx">1,577</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/jurong-east">Jurong East</a><small>Non-mature. All flat types: $529,444, +1.0% on the year, 496 sales</small></th><td class="c2">$546,500</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:5.36%;right:76.79%"></i><i class="b c0" style="left:9.38%;right:81.25%"></i><i class="m" style="left:13.08%"></i></div></td><td class="cr">Non-mature</td><td class="cr">$529,444</td><td class="cx up">+1.0%</td><td class="cx">496</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/woodlands">Woodlands</a><small>Non-mature. All flat types: $585,000, -0.8% on the year, 1,826 sales</small></th><td class="c2">$545,000</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:7.14%;right:78.57%"></i><i class="b c0" style="left:10.27%;right:83.04%"></i><i class="m" style="left:12.95%"></i></div></td><td class="cr">Non-mature</td><td class="cr">$585,000</td><td class="cx down">-0.8%</td><td class="cx">1,826</td></tr>
+<tr><th scope="row" class="c1"><a href="/towns/jurong-west">Jurong West</a><small>Non-mature. All flat types: $560,000, -1.4% on the year, 1,523 sales</small></th><td class="c2">$530,000</td><td class="c4"><div class="strip"><i class="g" style="left:17.86%"></i><i class="g" style="left:35.71%"></i><i class="g" style="left:53.57%"></i><i class="g" style="left:71.43%"></i><i class="g" style="left:89.29%"></i><i class="r" style="left:6.70%;right:78.67%"></i><i class="b c0" style="left:8.93%;right:83.93%"></i><i class="m" style="left:11.61%"></i></div></td><td class="cr">Non-mature</td><td class="cr">$560,000</td><td class="cx down">-1.4%</td><td class="cx">1,523</td></tr>
+    </tbody>
+  </table>
+  <p class="key"><span><i class="r"></i>Middle 80% of sales</span><span><i class="b"></i>Middle half</span><span><i class="m"></i>Median</span></p>
+  <p class="cap">Median of HDB resale transactions recorded over the Jan 2026 – Dec 2026. YoY compares against the
+      12 months before. Data through Dec 2026.</p>
 
-  <figure>
+  <p>At the top of the market, 2,071 HDB flats sold for $1 million or more in the 12 months to Dec 2026, led by Toa Payoh, Queenstown and Bukit Merah. See every town ranked on the <a href="/million-dollar-flats">million-dollar HDB flats tracker</a>.</p></div></section>
+<section class="sec" id="compare"><h2>Compare towns by price per square foot</h2><div class="bd"><figure>
     <div class="chart">
-      <div class="ct">Every town, ranked by 4-room resale price</div>
-      <div class="cs">4-room used for a like-for-like ranking · Jan 2026 – Dec 2026</div>
-      <table class="towntable">
-        <thead><tr><th>Town</th><th>Estate</th><th>4-room median</th><th>Median (all)</th><th>YoY</th><th>Sales</th></tr></thead>
-        <tbody>
-<tr onclick="location.href='/towns/central-area'"><td><a href="/towns/central-area">Central Area</a></td><td>Mature</td><td>$1,160,000</td><td>$772,944</td><td class="tnum up">+26.3%</td><td class="tnum">184</td></tr>
-<tr onclick="location.href='/towns/queenstown'"><td><a href="/towns/queenstown">Queenstown</a></td><td>Mature</td><td>$1,050,000</td><td>$860,000</td><td class="tnum up">+5.5%</td><td class="tnum">813</td></tr>
-<tr onclick="location.href='/towns/toa-payoh'"><td><a href="/towns/toa-payoh">Toa Payoh</a></td><td>Mature</td><td>$1,020,000</td><td>$828,000</td><td class="tnum up">+5.5%</td><td class="tnum">1,022</td></tr>
-<tr onclick="location.href='/towns/bukit-merah'"><td><a href="/towns/bukit-merah">Bukit Merah</a></td><td>Mature</td><td>$938,000</td><td>$795,000</td><td class="tnum up">+1.3%</td><td class="tnum">933</td></tr>
-<tr onclick="location.href='/towns/bukit-timah'"><td><a href="/towns/bukit-timah">Bukit Timah</a></td><td>Mature</td><td>$925,000</td><td>$980,000</td><td class="tnum up">+1.8%</td><td class="tnum">61</td></tr>
-<tr onclick="location.href='/towns/kallang-whampoa'"><td><a href="/towns/kallang-whampoa">Kallang/Whampoa</a></td><td>Mature</td><td>$901,500</td><td>$738,000</td><td class="tnum up">+4.1%</td><td class="tnum">758</td></tr>
-<tr onclick="location.href='/towns/bishan'"><td><a href="/towns/bishan">Bishan</a></td><td>Mature</td><td>$788,000</td><td>$850,000</td><td class="tnum up">+0.1%</td><td class="tnum">446</td></tr>
-<tr onclick="location.href='/towns/clementi'"><td><a href="/towns/clementi">Clementi</a></td><td>Mature</td><td>$782,000</td><td>$619,000</td><td class="tnum up">+4.9%</td><td class="tnum">512</td></tr>
-<tr onclick="location.href='/towns/geylang'"><td><a href="/towns/geylang">Geylang</a></td><td>Mature</td><td>$752,888</td><td>$610,000</td><td class="tnum up">+7.0%</td><td class="tnum">627</td></tr>
-<tr onclick="location.href='/towns/punggol'"><td><a href="/towns/punggol">Punggol</a></td><td>Non-mature</td><td>$680,000</td><td>$675,000</td><td class="tnum up">+0.4%</td><td class="tnum">1,720</td></tr>
-<tr onclick="location.href='/towns/tampines'"><td><a href="/towns/tampines">Tampines</a></td><td>Mature</td><td>$670,000</td><td>$727,500</td><td class="tnum up">+2.5%</td><td class="tnum">2,114</td></tr>
-<tr onclick="location.href='/towns/serangoon'"><td><a href="/towns/serangoon">Serangoon</a></td><td>Mature</td><td>$650,000</td><td>$670,000</td><td class="tnum up">+0.0%</td><td class="tnum">389</td></tr>
-<tr onclick="location.href='/towns/sengkang'"><td><a href="/towns/sengkang">Sengkang</a></td><td>Non-mature</td><td>$641,444</td><td>$660,000</td><td class="tnum down">-0.1%</td><td class="tnum">1,727</td></tr>
-<tr onclick="location.href='/towns/pasir-ris'"><td><a href="/towns/pasir-ris">Pasir Ris</a></td><td>Mature</td><td>$634,000</td><td>$735,000</td><td class="tnum up">+2.9%</td><td class="tnum">751</td></tr>
-<tr onclick="location.href='/towns/marine-parade'"><td><a href="/towns/marine-parade">Marine Parade</a></td><td>Mature</td><td>$630,000</td><td>$556,500</td><td class="tnum up">+3.1%</td><td class="tnum">138</td></tr>
-<tr onclick="location.href='/towns/bukit-batok'"><td><a href="/towns/bukit-batok">Bukit Batok</a></td><td>Non-mature</td><td>$620,000</td><td>$618,000</td><td class="tnum up">+3.0%</td><td class="tnum">1,382</td></tr>
-<tr onclick="location.href='/towns/hougang'"><td><a href="/towns/hougang">Hougang</a></td><td>Non-mature</td><td>$616,000</td><td>$631,044</td><td class="tnum up">+2.6%</td><td class="tnum">1,262</td></tr>
-<tr onclick="location.href='/towns/ang-mo-kio'"><td><a href="/towns/ang-mo-kio">Ang Mo Kio</a></td><td>Mature</td><td>$615,000</td><td>$520,000</td><td class="tnum up">+4.2%</td><td class="tnum">884</td></tr>
-<tr onclick="location.href='/towns/sembawang'"><td><a href="/towns/sembawang">Sembawang</a></td><td>Non-mature</td><td>$600,000</td><td>$600,000</td><td class="tnum down">-3.2%</td><td class="tnum">861</td></tr>
-<tr onclick="location.href='/towns/bedok'"><td><a href="/towns/bedok">Bedok</a></td><td>Mature</td><td>$593,000</td><td>$556,388</td><td class="tnum up">+1.5%</td><td class="tnum">1,362</td></tr>
-<tr onclick="location.href='/towns/bukit-panjang'"><td><a href="/towns/bukit-panjang">Bukit Panjang</a></td><td>Non-mature</td><td>$568,444</td><td>$618,000</td><td class="tnum up">+1.3%</td><td class="tnum">802</td></tr>
-<tr onclick="location.href='/towns/choa-chu-kang'"><td><a href="/towns/choa-chu-kang">Choa Chu Kang</a></td><td>Non-mature</td><td>$553,250</td><td>$590,000</td><td class="tnum down">-0.5%</td><td class="tnum">1,045</td></tr>
-<tr onclick="location.href='/towns/yishun'"><td><a href="/towns/yishun">Yishun</a></td><td>Non-mature</td><td>$550,000</td><td>$535,000</td><td class="tnum down">-2.2%</td><td class="tnum">1,577</td></tr>
-<tr onclick="location.href='/towns/jurong-east'"><td><a href="/towns/jurong-east">Jurong East</a></td><td>Non-mature</td><td>$546,500</td><td>$529,444</td><td class="tnum up">+1.0%</td><td class="tnum">496</td></tr>
-<tr onclick="location.href='/towns/woodlands'"><td><a href="/towns/woodlands">Woodlands</a></td><td>Non-mature</td><td>$545,000</td><td>$585,000</td><td class="tnum down">-0.8%</td><td class="tnum">1,826</td></tr>
-<tr onclick="location.href='/towns/jurong-west'"><td><a href="/towns/jurong-west">Jurong West</a></td><td>Non-mature</td><td>$530,000</td><td>$560,000</td><td class="tnum down">-1.4%</td><td class="tnum">1,523</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <figcaption>Median of HDB resale transactions recorded over the Jan 2026 – Dec 2026. YoY compares against the
-      12 months before. Data through Dec 2026.</figcaption>
-  </figure>
-
-  <p>At the top of the market, 2,071 HDB flats sold for $1 million or more in the 12 months to Dec 2026, led by Toa Payoh, Queenstown and Bukit Merah. See every town ranked on the <a href="/million-dollar-flats">million-dollar HDB flats tracker</a>.</p>
-
-  <figure id="compare">
-    <div class="chart">
-      <div class="ct">Compare towns by price per square foot</div>
       <div class="cs">4-room $psf is size-normalised, so towns with different flat sizes compare fairly &middot; Jan 2026 – Dec 2026</div>
       <table class="towntable">
         <thead><tr><th>Town</th><th>4-room $psf</th><th>Lease-adj. $psf</th><th>Near-MRT premium</th></tr></thead>
@@ -319,19 +127,18 @@ thead th{font-size:12px;color:var(--color-text-tertiary);font-weight:640;border-
   </figure>
 
   <p>If you are new to buying, the <a href="/guides/">guides</a> cover how to judge an asking price, what being
-    near the MRT is worth, and how much the remaining lease matters.</p>
-
-  <aside class="method">
-    <div class="method-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>How we measured this</span></div>
+    near the MRT is worth, and how much the remaining lease matters.</p></div></section>
+<section class="sec"><h2>How we measured this</h2><div class="bd"><div class="src">
     <p>Figures are medians of actual HDB resale transactions (source: data.gov.sg). Headline medians cover the 12 months to Dec 2026.</p>
     <p>These describe past sales, not valuations or forecasts. Data through Dec 2026.</p>
-  </aside>
-</article>
+  </div></div></section>
+</div>
+
 
 </main><footer class="site-footer"><div class="footer-inner">
-  <span class="footer-brand">SG HDB Resale</span>
-  <nav class="footer-nav"><a href="/towns/">Towns</a><a href="/guides/">Guides</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav>
-  <span class="footer-note">Data: data.gov.sg &amp; OneMap</span>
+<div><p>Source: data.gov.sg resale records, OneMap locations, URA boundaries. Data downloaded 20 December 2026.</p>
+<p>Not affiliated with HDB. Past sales, not a valuation or financial advice.</p></div>
+<nav class="footer-nav" aria-label="Footer"><a href="/about">About</a><a href="/how-this-was-made">How this was made</a><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav>
 </div></footer>
 <script>window.goatcounter={no_onload:location.hostname==='localhost'};</script>
 <script data-goatcounter="https://sghdbresale.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
