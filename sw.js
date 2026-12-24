@@ -1,6 +1,6 @@
 // SG HDB Resale Dashboard - service worker
 // Bump CACHE version whenever you change any cached file so clients update.
-const CACHE = 'hdb-resale-v120';
+const CACHE = 'hdb-resale-v121';
 const ASSETS = [
   './',
   './index.html',
@@ -32,6 +32,7 @@ const ASSETS = [
   './guides/buying-timeline',
   './guides/hdb-vs-bank-loan',
   './guides/mop-and-eligibility',
+  './guides/record-price-headlines',
   './insights',
   './towns/',
   './search',
