@@ -78,8 +78,16 @@
       <input type="number" id="tenure" inputmode="numeric" min="5" max="30" step="1" value="25">
     </div>
     <div class="field">
-      <label for="age">Age of youngest borrower <span class="hint">caps the tenure</span></label>
+      <label for="age">Your age <span class="hint">caps the tenure</span></label>
       <input type="number" id="age" inputmode="numeric" min="21" max="64" step="1" value="35">
+    </div>
+    <div class="field">
+      <label for="age2">Second borrower's age <span class="hint">leave blank if borrowing alone</span></label>
+      <input type="number" id="age2" inputmode="numeric" min="21" max="99" step="1">
+    </div>
+    <div class="field" id="inc2-field" style="display:none">
+      <label for="inc2">Second borrower's income <span class="hint">monthly, blank means half the total</span></label>
+      <input type="number" id="inc2" inputmode="numeric" min="0" step="100">
     </div>
     <div class="field span" id="rate-field" style="display:none">
       <label for="rate">Assumed bank interest rate <span class="hint">%, for the illustrative instalment</span></label>
@@ -94,6 +102,7 @@
       <div class="bk"><div class="bkv" id="bk-down">$0</div><div class="bkl">downpayment (cash + CPF)</div></div>
       <div class="bk"><div class="bkv" id="bk-monthly">$0</div><div class="bkl" id="bk-monthly-l">monthly instalment</div></div>
     </div>
+    <p class="extra" id="agenote" style="display:none"></p>
     <p class="extra" id="ltvnote" style="display:none"></p>
     <p class="warn" id="warn" style="display:none"></p>
     <p class="extra" id="extra" style="display:none"></p>
@@ -133,10 +142,10 @@
     <p>The tool applies Singapore's public housing-finance rules as of 2026 - verify current figures with HDB and your bank, as rules and rates change.</p>
     <p><b>HDB loan:</b> interest <code>2.6%</code>, up to <code>75%</code> loan-to-value, capped by the Mortgage Servicing Ratio (repayment &le; <code>30%</code> of gross income), tenure up to 25 years.</p>
     <p><b>Bank loan:</b> qualified at the <code>4%</code> stress rate against both the MSR (<code>30%</code>) and the Total Debt Servicing Ratio (all debts &le; <code>55%</code> of income), up to <code>75%</code> loan-to-value with a minimum <code>5%</code> cash downpayment, tenure up to 30 years. If the tenure is over 25 years, or the loan runs past age 65, the limit drops to <code>55%</code> loan-to-value and the minimum cash downpayment rises to <code>10%</code>. These are the <a href="https://www.mas.gov.sg/regulation/explainers/new-housing-loans/loan-tenure-and-loan-to-value-limits">MAS limits</a> for a buyer with no other housing loan.</p>
-    <p>For both loans, the calculator shortens the tenure so the loan ends by age 65, but not below 5 years.</p>
+    <p>For both loans, the calculator shortens the tenure so the loan ends by age 65, but not below 5 years. With two borrowers, an HDB loan uses the <a href="https://www.hdb.gov.sg/buying-a-flat/flat-grant-and-loan-eligibility/housing-loan/housing-loan-from-hdb">average age of the applicants</a>, and a bank loan uses the MAS average weighted by each borrower's income. HDB also limits the tenure to the flat's remaining lease minus 20 years, which this page does not check.</p>
     <p>The maximum price is the lower of two figures: the loan your income supports plus all your cash + CPF, and the highest price at which your cash + CPF still cover the minimum downpayment. It assumes you put in everything you enter, so leave out savings you want to keep. The illustrative monthly instalment uses 2.6% (HDB) or your assumed rate (bank). Town budget-match uses each town's median 4-room resale price over the latest 12 months (through December 2026); a median means about half of recent 4-room sales were below it.</p>
     <p>Figures are estimates, not an offer of credit or financial advice. Data: data.gov.sg.</p>
-    <p class="rev">Rules last reviewed 2026-08-14. Loan-to-value limits re-checked 2026-12-24.</p>
+    <p class="rev">Rules last reviewed 2026-08-14. Loan-to-value limits and age rules re-checked 2026-12-24.</p>
   </div></div></section>
 <section class="sec"><h2>Where to look next</h2><div class="bd"><p><a href="/loan-calculator">Loan repayment calculator</a> &middot; <a href="/guides/buying-costs">what a resale flat costs to buy</a></p></div></section>
 </div>
@@ -164,6 +173,7 @@ function setLoan(t){
   document.getElementById('seg-hdb').setAttribute('aria-pressed', t==='hdb' ? 'true' : 'false');
   document.getElementById('seg-bank').setAttribute('aria-pressed', t==='bank' ? 'true' : 'false');
   document.getElementById('rate-field').style.display = (t==='bank') ? 'flex' : 'none';
+  document.getElementById('inc2-field').style.display = (t==='bank') ? 'flex' : 'none';
   calc();
 }
 
@@ -189,9 +199,17 @@ function calc(){
   var tenure = num('tenure'), age = num('age');
   var isHdb = loanType==='hdb';
 
-  // tenure caps: product max, and must end by age 65
+  // two borrowers: HDB averages the ages, MAS weights the average by income for bank loans
+  var age1 = age, age2 = num('age2'), two = age>0 && age2>=21;
+  if(two){
+    var share = 0.5, inc2 = document.getElementById('inc2').value;
+    if(!isHdb && inc2!=='' && income>0) share = Math.min(num('inc2'), income) / income;
+    age = age1*(1-share) + age2*share;
+  }
+
+  // tenure caps: product max, and must end by age 65 (whole years)
   var maxTen = isHdb ? TEN_HDB_MAX : TEN_BANK_MAX;
-  if(age>0) maxTen = Math.min(maxTen, Math.max(5, END_AGE - age));
+  if(age>0) maxTen = Math.min(maxTen, Math.max(5, Math.floor(END_AGE - age + 1e-9)));
   var ten = Math.min(tenure||maxTen, maxTen);
   var months = ten*12;
 
@@ -235,6 +253,13 @@ function calc(){
   } else {
     bind.textContent = 'Limited by the loan your income supports under the ' + (isHdb?'MSR':'MSR/TDSR') + ' rules - ' + (canStretch ? 'a longer tenure, higher income' : 'a higher income') + ' or more savings would raise this.';
   }
+
+  // two borrowers: show the average age used
+  var an = document.getElementById('agenote');
+  if(two && maxPrice>0){
+    an.textContent = 'Average age used: ' + (Math.round(age*10)/10) + (isHdb ? '' : ', weighted by income') + '. The longest tenure at that age is ' + maxTen + ' years.';
+    an.style.display = 'block';
+  } else an.style.display = 'none';
 
   // say when the lower loan limit is in use
   var note = document.getElementById('ltvnote');
@@ -283,7 +308,7 @@ function calc(){
   tm.innerHTML = '<p class="tm-lead">'+lead+'</p>' + (chips?'<div class="chips">'+chips+'</div>':'');
 }
 
-['income','debts','cash','cpf','tenure','age','rate'].forEach(function(id){
+['income','debts','cash','cpf','tenure','age','age2','inc2','rate'].forEach(function(id){
   document.getElementById(id).addEventListener('input', calc);
 });
 calc();
