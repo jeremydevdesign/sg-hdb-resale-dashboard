@@ -94,6 +94,7 @@
       <div class="bk"><div class="bkv" id="bk-down">$0</div><div class="bkl">downpayment (cash + CPF)</div></div>
       <div class="bk"><div class="bkv" id="bk-monthly">$0</div><div class="bkl" id="bk-monthly-l">monthly instalment</div></div>
     </div>
+    <p class="extra" id="ltvnote" style="display:none"></p>
     <p class="warn" id="warn" style="display:none"></p>
     <p class="extra" id="extra" style="display:none"></p>
     <div class="townmatch" id="townmatch"></div>
@@ -105,12 +106,15 @@
     to 75% of the price, so the income limit points to a flat of about $705k, as long as they can
     put in the other 25%, around $176k, from cash and CPF.</p>
   <p>The same couple with a bank loan is tested differently. The bank must check them at a 4%
-    stress rate, not today's rate, so even with a longer 30-year tenure the same $2,400 a month supports
-    only about $503k, or a flat of about $670k. The actual monthly instalment would be
+    stress rate, not today's rate, so over the same 25 years the same $2,400 a month supports only
+    about $455k, or a flat of about $606k. The actual monthly instalment would be
     lower than the test assumes, but the stress rate is what sets the ceiling.</p>
   <p>If their cash and CPF came to only $150,000, the downpayment would become the limit instead: 25% of the
-    price has to come from them, so they could stretch to about $600,000 whatever their income allowed. The
-    calculator shows which of the two limits applies to you.</p></div></section>
+    price has to come from them, so they could stretch to about $600,000 whatever their income
+    allowed. The calculator shows which of the two limits applies to you.</p>
+  <p>A bank loan can run up to 30 years, but on an HDB flat a tenure over 25 years lowers the loan limit from 75%
+    to 55% of the price. The couple would then have to put in 45%, at least 10% of the price in
+    cash, and the same $150,000 would stretch to only about $333k.</p></div></section>
 <section class="sec"><h2>Common questions</h2><div class="bd"><h3>Should I borrow the maximum?</h3>
   <p>The maximum is what the rules allow, not what is comfortable. It leaves no room for a rate rise on a bank
     loan, a drop in income or a new child. Many buyers aim for a repayment well under the 30% cap and keep six
@@ -127,10 +131,11 @@
 <section class="sec"><h2>How this is calculated</h2><div class="bd"><div class="src">
     <p>The tool applies Singapore's public housing-finance rules as of 2026 - verify current figures with HDB and your bank, as rules and rates change.</p>
     <p><b>HDB loan:</b> interest <code>2.6%</code>, up to <code>75%</code> loan-to-value, capped by the Mortgage Servicing Ratio (repayment &le; <code>30%</code> of gross income), tenure up to 25 years.</p>
-    <p><b>Bank loan:</b> qualified at the <code>4%</code> stress rate against both the MSR (<code>30%</code>) and the Total Debt Servicing Ratio (all debts &le; <code>55%</code> of income), up to <code>75%</code> loan-to-value with a minimum <code>5%</code> cash downpayment, tenure up to 30 years. Tenure is also capped so the loan ends by age 65.</p>
-    <p>The maximum price is the lower of what your income supports and what your cash + CPF can cover as downpayment. The illustrative monthly instalment uses 2.6% (HDB) or your assumed rate (bank). Town budget-match uses each town's median 4-room resale price over the latest 12 months (through December 2026); a median means about half of recent 4-room sales were below it.</p>
+    <p><b>Bank loan:</b> qualified at the <code>4%</code> stress rate against both the MSR (<code>30%</code>) and the Total Debt Servicing Ratio (all debts &le; <code>55%</code> of income), up to <code>75%</code> loan-to-value with a minimum <code>5%</code> cash downpayment, tenure up to 30 years. If the tenure is over 25 years, or the loan runs past age 65, the limit drops to <code>55%</code> loan-to-value and the minimum cash downpayment rises to <code>10%</code>. These are the <a href="https://www.mas.gov.sg/regulation/explainers/new-housing-loans/loan-tenure-and-loan-to-value-limits">MAS limits</a> for a buyer with no other housing loan.</p>
+    <p>For both loans, the calculator shortens the tenure so the loan ends by age 65, but not below 5 years.</p>
+    <p>The maximum price is the lower of what your income supports and what your cash + CPF can cover as downpayment. It assumes you borrow the full share allowed, so if you have savings left over after the downpayment shown, putting them in could take you above this figure. The illustrative monthly instalment uses 2.6% (HDB) or your assumed rate (bank). Town budget-match uses each town's median 4-room resale price over the latest 12 months (through December 2026); a median means about half of recent 4-room sales were below it.</p>
     <p>Figures are estimates, not an offer of credit or financial advice. Data: data.gov.sg.</p>
-    <p class="rev">Rules last reviewed 2026-08-14.</p>
+    <p class="rev">Rules last reviewed 2026-08-14. Loan-to-value limits re-checked 2026-12-24.</p>
   </div></div></section>
 <section class="sec"><h2>Where to look next</h2><div class="bd"><p><a href="/loan-calculator">Loan repayment calculator</a> &middot; <a href="/guides/buying-costs">what a resale flat costs to buy</a></p></div></section>
 </div>
@@ -143,6 +148,8 @@ var NAT4 = 628000;
 // --- Singapore housing-finance constants (as of 2026; see the note on the page) ---
 var HDB_RATE = 2.6, BANK_STRESS = 4.0;
 var LTV = 0.75, MSR = 0.30, TDSR = 0.55, MIN_CASH_BANK = 0.05;
+// MAS lower limit for an HDB flat: bank loan over 25 years, or running past age 65 (no other housing loan)
+var LTV_LONG = 0.55, MIN_CASH_LONG = 0.10, LONG_TEN = 25;
 var HDB_INCOME_CEIL = 14000;   // HDB loan income ceiling, families
 // Buyer's Stamp Duty, IRAS residential scale
 function bsd(p){var b=[[180000,.01],[180000,.02],[640000,.03],[500000,.04],[1500000,.05],[Infinity,.06]],d=0;for(var i=0;i<b.length&&p>0;i++){var s=Math.min(p,b[i][0]);d+=s*b[i][1];p-=s;}return d;}
@@ -161,6 +168,7 @@ function setLoan(t){
 
 function num(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v)&&v>0 ? v : 0; }
 function money(x){ return '$' + Math.round(x).toLocaleString('en-SG'); }
+function pct(x){ return Math.round(x*100) + '%'; }
 
 // present value of a monthly annuity: max loan a given monthly payment supports
 function pvAnnuity(monthly, annualPct, months){
@@ -186,6 +194,13 @@ function calc(){
   var ten = Math.min(tenure||maxTen, maxTen);
   var months = ten*12;
 
+  // loan-to-value limit and minimum cash: lower limit for long bank loans
+  var pastAge = age>0 && ten+age > END_AGE;
+  var longLoan = !isHdb && (ten > LONG_TEN || pastAge);
+  var ltv = longLoan ? LTV_LONG : LTV;
+  var minCashPct = longLoan ? MIN_CASH_LONG : MIN_CASH_BANK;
+  var canStretch = isHdb || ten < Math.min(maxTen, LONG_TEN);   // suggest a longer bank loan only up to 25 years
+
   // qualifying monthly repayment ceiling
   var qualRate = isHdb ? HDB_RATE : BANK_STRESS;
   var msrRoom = MSR*income;
@@ -194,11 +209,11 @@ function calc(){
   ceil = Math.max(0, ceil);
 
   var maxLoanIncome = pvAnnuity(ceil, qualRate, months);
-  var priceIncome = maxLoanIncome / LTV;                 // income + LTV cap
-  var priceDown = (cash + cpf) / (1 - LTV);              // downpayment cap (25% of price)
+  var priceIncome = maxLoanIncome / ltv;                 // income + LTV cap
+  var priceDown = (cash + cpf) / (1 - ltv);              // downpayment cap (25% of price, 45% on the lower limit)
   var maxPrice = Math.max(0, Math.min(priceIncome, priceDown));
 
-  var loan = maxPrice * LTV;
+  var loan = maxPrice * ltv;
   var down = maxPrice - loan;
   var monthly = payment(loan, isHdb ? HDB_RATE : num('rate')||HDB_RATE, months);
 
@@ -214,17 +229,26 @@ function calc(){
   else if(priceDown < priceIncome){
     bind.textContent = 'Limited by your downpayment - more cash or CPF would raise this before your income does.';
   } else {
-    bind.textContent = 'Limited by your income under the ' + (isHdb?'MSR':'MSR/TDSR') + ' rules - a longer tenure or higher income raises this.';
+    bind.textContent = 'Limited by your income under the ' + (isHdb?'MSR':'MSR/TDSR') + ' rules - ' + (canStretch ? 'a longer tenure or higher income' : 'a higher income') + ' raises this.';
   }
 
-  // minimum cash check (bank loans need >=5% of price in cash)
+  // say when the lower loan limit is in use
+  var note = document.getElementById('ltvnote');
+  if(longLoan && maxPrice>0){
+    note.innerHTML = '<b>The lower loan limit applies.</b> This loan ' + (pastAge ? 'would run past age ' + END_AGE : 'is over ' + LONG_TEN + ' years') +
+      ', so the bank can lend up to ' + pct(ltv) + ' of the price of an HDB flat instead of ' + pct(LTV) + ', and at least ' + pct(minCashPct) + ' of the price must be in cash.' +
+      (pastAge ? '' : ' At ' + LONG_TEN + ' years or less, the ' + pct(LTV) + ' limit applies.');
+    note.style.display = 'block';
+  } else note.style.display = 'none';
+
+  // minimum cash check (bank loans need >=5% of price in cash, 10% on the lower limit)
   var warn = document.getElementById('warn'), msgs = [];
   if(isHdb && income > HDB_INCOME_CEIL){
     msgs.push('An HDB loan is only available to families earning up to ' + money(HDB_INCOME_CEIL) + ' a month. At this income you would need a bank loan - switch to the Bank loan tab for your figure.');
   }
   if(!isHdb && maxPrice>0){
-    var minCash = MIN_CASH_BANK*maxPrice;
-    if(cash < minCash) msgs.push('A bank loan needs at least ' + money(minCash) + ' of this in cash (5% of price). Your cash entry is below that, so the real ceiling is lower.');
+    var minCash = minCashPct*maxPrice;
+    if(cash < minCash) msgs.push('A bank loan needs at least ' + money(minCash) + ' of this in cash (' + pct(minCashPct) + ' of price). Your cash entry is below that, so the real ceiling is lower.');
   }
   warn.textContent = msgs.join(' ');
   warn.style.display = msgs.length ? 'block' : 'none';
@@ -246,7 +270,7 @@ function calc(){
   });
   fit.sort(function(a,b){return b.med-a.med;});
   var lead;
-  if(fit.length===0) lead = 'A typical 4-room is above this budget in every town right now (the cheapest median is ' + money(Math.min.apply(null, Object.keys(TOWNS).map(function(n){return TOWNS[n].med;}))) + '). A 3-room, or a longer tenure, may bring more into reach.';
+  if(fit.length===0) lead = 'A typical 4-room is above this budget in every town right now (the cheapest median is ' + money(Math.min.apply(null, Object.keys(TOWNS).map(function(n){return TOWNS[n].med;}))) + '). A 3-room' + (canStretch ? ', or a longer tenure,' : ten > LONG_TEN ? ', or a tenure of ' + LONG_TEN + ' years or less,' : '') + ' may bring more into reach.';
   else if(fit.length===Object.keys(TOWNS).length) lead = 'A typical 4-room fits your budget in every town.';
   else lead = 'A typical 4-room fits your budget in <b>' + fit.length + '</b> of ' + Object.keys(TOWNS).length + ' towns (median at or below ' + money(maxPrice) + '):';
   var chips = fit.slice(0,30).map(function(t){
