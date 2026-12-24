@@ -103,11 +103,12 @@
 <section class="sec"><h2>A worked example</h2><div class="bd"><p>Take a couple in their early thirties with a combined monthly income of $8,000, taking an HDB loan over
     25 years. The Mortgage Servicing Ratio caps the repayment at 30% of income, so $2,400 a month. At the
     HDB rate of 2.6%, that supports a loan of about <strong>$529k</strong>. The loan can cover up
-    to 75% of the price, so the income limit points to a flat of about $705k, as long as they can
-    put in the other 25%, around $176k, from cash and CPF.</p>
+    to 75% of the price, so with the other 25%, around $176k, from cash and CPF, they could
+    buy a flat of about $705k. Any savings beyond that add to the price dollar for dollar, because
+    the loan stays the same.</p>
   <p>The same couple with a bank loan is tested differently. The bank must check them at a 4%
     stress rate, not today's rate, so over the same 25 years the same $2,400 a month supports only
-    about $455k, or a flat of about $606k. The actual monthly instalment would be
+    about $455k, or a flat of about $606k with a 25% downpayment. The actual monthly instalment would be
     lower than the test assumes, but the stress rate is what sets the ceiling.</p>
   <p>If their cash and CPF came to only $150,000, the downpayment would become the limit instead: 25% of the
     price has to come from them, so they could stretch to about $600,000 whatever their income
@@ -133,7 +134,7 @@
     <p><b>HDB loan:</b> interest <code>2.6%</code>, up to <code>75%</code> loan-to-value, capped by the Mortgage Servicing Ratio (repayment &le; <code>30%</code> of gross income), tenure up to 25 years.</p>
     <p><b>Bank loan:</b> qualified at the <code>4%</code> stress rate against both the MSR (<code>30%</code>) and the Total Debt Servicing Ratio (all debts &le; <code>55%</code> of income), up to <code>75%</code> loan-to-value with a minimum <code>5%</code> cash downpayment, tenure up to 30 years. If the tenure is over 25 years, or the loan runs past age 65, the limit drops to <code>55%</code> loan-to-value and the minimum cash downpayment rises to <code>10%</code>. These are the <a href="https://www.mas.gov.sg/regulation/explainers/new-housing-loans/loan-tenure-and-loan-to-value-limits">MAS limits</a> for a buyer with no other housing loan.</p>
     <p>For both loans, the calculator shortens the tenure so the loan ends by age 65, but not below 5 years.</p>
-    <p>The maximum price is the lower of what your income supports and what your cash + CPF can cover as downpayment. It assumes you borrow the full share allowed, so if you have savings left over after the downpayment shown, putting them in could take you above this figure. The illustrative monthly instalment uses 2.6% (HDB) or your assumed rate (bank). Town budget-match uses each town's median 4-room resale price over the latest 12 months (through December 2026); a median means about half of recent 4-room sales were below it.</p>
+    <p>The maximum price is the lower of two figures: the loan your income supports plus all your cash + CPF, and the highest price at which your cash + CPF still cover the minimum downpayment. It assumes you put in everything you enter, so leave out savings you want to keep. The illustrative monthly instalment uses 2.6% (HDB) or your assumed rate (bank). Town budget-match uses each town's median 4-room resale price over the latest 12 months (through December 2026); a median means about half of recent 4-room sales were below it.</p>
     <p>Figures are estimates, not an offer of credit or financial advice. Data: data.gov.sg.</p>
     <p class="rev">Rules last reviewed 2026-08-14. Loan-to-value limits re-checked 2026-12-24.</p>
   </div></div></section>
@@ -199,7 +200,7 @@ function calc(){
   var longLoan = !isHdb && (ten > LONG_TEN || pastAge);
   var ltv = longLoan ? LTV_LONG : LTV;
   var minCashPct = longLoan ? MIN_CASH_LONG : MIN_CASH_BANK;
-  var canStretch = isHdb || ten < Math.min(maxTen, LONG_TEN);   // suggest a longer bank loan only up to 25 years
+  var canStretch = ten < Math.min(maxTen, LONG_TEN);   // suggest a longer loan only up to 25 years
 
   // qualifying monthly repayment ceiling
   var qualRate = isHdb ? HDB_RATE : BANK_STRESS;
@@ -209,11 +210,12 @@ function calc(){
   ceil = Math.max(0, ceil);
 
   var maxLoanIncome = pvAnnuity(ceil, qualRate, months);
-  var priceIncome = maxLoanIncome / ltv;                 // income + LTV cap
-  var priceDown = (cash + cpf) / (1 - ltv);              // downpayment cap (25% of price, 45% on the lower limit)
+  var savings = cash + cpf;
+  var priceIncome = maxLoanIncome + savings;             // the loan your income supports, plus all savings
+  var priceDown = savings / (1 - ltv);                   // downpayment cap (25% of price, 45% on the lower limit)
   var maxPrice = Math.max(0, Math.min(priceIncome, priceDown));
 
-  var loan = maxPrice * ltv;
+  var loan = Math.max(0, maxPrice - savings);            // never above ltv x price, because of priceDown
   var down = maxPrice - loan;
   var monthly = payment(loan, isHdb ? HDB_RATE : num('rate')||HDB_RATE, months);
 
@@ -228,8 +230,10 @@ function calc(){
   if(maxPrice<=0){ bind.textContent = 'Enter your income and savings to see a figure.'; }
   else if(priceDown < priceIncome){
     bind.textContent = 'Limited by your downpayment - more cash or CPF would raise this before your income does.';
+  } else if(maxLoanIncome<=0){
+    bind.textContent = 'This is your savings alone. The income and debts entered leave no room for a loan.';
   } else {
-    bind.textContent = 'Limited by your income under the ' + (isHdb?'MSR':'MSR/TDSR') + ' rules - ' + (canStretch ? 'a longer tenure or higher income' : 'a higher income') + ' raises this.';
+    bind.textContent = 'Limited by the loan your income supports under the ' + (isHdb?'MSR':'MSR/TDSR') + ' rules - ' + (canStretch ? 'a longer tenure, higher income' : 'a higher income') + ' or more savings would raise this.';
   }
 
   // say when the lower loan limit is in use
