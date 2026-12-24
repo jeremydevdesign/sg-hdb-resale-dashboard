@@ -82,16 +82,20 @@
 <div class="tw"><table class="dt ct" id="cmp-table"><thead><tr><th data-k="town"><button type="button" onclick="sortCmp('town')">Town<span class="ar"></span></button></th><th data-k="n" title="Transactions in this selection"><button type="button" onclick="sortCmp('n')">n<span class="ar"></span></button></th><th data-k="price"><button type="button" onclick="sortCmp('price')">Median<span class="ar"></span></button></th><th data-k="psf"><button type="button" onclick="sortCmp('psf')">$psf<span class="ar"></span></button></th><th data-k="nearPsf" title="Median $psf within 500m of an MRT"><button type="button" onclick="sortCmp('nearPsf')">$psf &#8804;500m<span class="ar"></span></button></th><th data-k="prem" title="$psf within 500m vs beyond 500m of an MRT"><button type="button" onclick="sortCmp('prem')">MRT premium<span class="ar"></span></button></th><th data-k="chg" title="Change in median price across the selected year range"><button type="button" onclick="sortCmp('chg')">&Delta; range<span class="ar"></span></button></th></tr></thead><tbody id="cmp-body"></tbody></table></div>
 <p class="cap" id="footnote"></p></section>
 
-<section class="card ab" aria-labelledby="about-data-h"><h2 id="about-data-h">About this data</h2><div class="ab2">
-<h3>What is counted</h3>
-<p>Every resale transaction from 2012 to date (the current year is year-to-date), grouped by town, flat type and distance to the nearest MRT station. Distance is straight-line from the block, in five bands: within 200m, 200-500m, 500m-1km, 1-2km and over 2km.</p>
-<h3>How the figures are calculated</h3>
-<p>Prices are <b>medians</b>. <b>$psf</b> divides each sale price by its floor area before taking the median, so towns and bands with different flat sizes compare fairly. The <b>MRT premium</b> is how much more (or less) the median square foot costs within 500m of a station than beyond 500m, for the same town, flat type and years.</p>
-<h3>Limits</h3>
-<p>Blocks near a station are often older or newer than the rest of their town, so the premium mixes location with flat age and model. That is why it can be small, or even negative, in some towns. Check the sale count (n) before reading much into a thin band. For the full picture, see <a href="/guides/mrt-price-premium">is an HDB flat near an MRT worth the premium</a>.</p>
-<p>Source: HDB resale flat prices, published on data.gov.sg and refreshed here weekly. Everything on this page describes past sales. It is not a valuation of any flat and not financial advice.</p><h3>Prices by town</h3>
-<p>Every HDB town has its own page with medians by flat type, the busiest streets, how it ranks against other towns and the near-MRT premium: <a href="/towns/ang-mo-kio">Ang Mo Kio</a> &middot; <a href="/towns/bedok">Bedok</a> &middot; <a href="/towns/bishan">Bishan</a> &middot; <a href="/towns/bukit-batok">Bukit Batok</a> &middot; <a href="/towns/bukit-merah">Bukit Merah</a> &middot; <a href="/towns/bukit-panjang">Bukit Panjang</a> &middot; <a href="/towns/bukit-timah">Bukit Timah</a> &middot; <a href="/towns/central-area">Central Area</a> &middot; <a href="/towns/choa-chu-kang">Choa Chu Kang</a> &middot; <a href="/towns/clementi">Clementi</a> &middot; <a href="/towns/geylang">Geylang</a> &middot; <a href="/towns/hougang">Hougang</a> &middot; <a href="/towns/jurong-east">Jurong East</a> &middot; <a href="/towns/jurong-west">Jurong West</a> &middot; <a href="/towns/kallang-whampoa">Kallang/Whampoa</a> &middot; <a href="/towns/marine-parade">Marine Parade</a> &middot; <a href="/towns/pasir-ris">Pasir Ris</a> &middot; <a href="/towns/punggol">Punggol</a> &middot; <a href="/towns/queenstown">Queenstown</a> &middot; <a href="/towns/sembawang">Sembawang</a> &middot; <a href="/towns/sengkang">Sengkang</a> &middot; <a href="/towns/serangoon">Serangoon</a> &middot; <a href="/towns/tampines">Tampines</a> &middot; <a href="/towns/toa-payoh">Toa Payoh</a> &middot; <a href="/towns/woodlands">Woodlands</a> &middot; <a href="/towns/yishun">Yishun</a>.</p>
-</div></section>
+<section class="sec more"><h2>Where to look next</h2><div class="bd">
+<p><b>Related guide:</b> <a href="/guides/mrt-price-premium">Is an HDB flat near an MRT worth the premium?</a></p>
+<p><b>Prices by town:</b> <a href="/towns/ang-mo-kio">Ang Mo Kio</a> &middot; <a href="/towns/bedok">Bedok</a> &middot; <a href="/towns/bishan">Bishan</a> &middot; <a href="/towns/bukit-batok">Bukit Batok</a> &middot; <a href="/towns/bukit-merah">Bukit Merah</a> &middot; <a href="/towns/bukit-panjang">Bukit Panjang</a> &middot; <a href="/towns/bukit-timah">Bukit Timah</a> &middot; <a href="/towns/central-area">Central Area</a> &middot; <a href="/towns/choa-chu-kang">Choa Chu Kang</a> &middot; <a href="/towns/clementi">Clementi</a> &middot; <a href="/towns/geylang">Geylang</a> &middot; <a href="/towns/hougang">Hougang</a> &middot; <a href="/towns/jurong-east">Jurong East</a> &middot; <a href="/towns/jurong-west">Jurong West</a> &middot; <a href="/towns/kallang-whampoa">Kallang/Whampoa</a> &middot; <a href="/towns/marine-parade">Marine Parade</a> &middot; <a href="/towns/pasir-ris">Pasir Ris</a> &middot; <a href="/towns/punggol">Punggol</a> &middot; <a href="/towns/queenstown">Queenstown</a> &middot; <a href="/towns/sembawang">Sembawang</a> &middot; <a href="/towns/sengkang">Sengkang</a> &middot; <a href="/towns/serangoon">Serangoon</a> &middot; <a href="/towns/tampines">Tampines</a> &middot; <a href="/towns/toa-payoh">Toa Payoh</a> &middot; <a href="/towns/woodlands">Woodlands</a> &middot; <a href="/towns/yishun">Yishun</a></p></div></section>
+
+<section class="sec fine" aria-labelledby="about-data-h"><h2 id="about-data-h">About this data</h2><div class="bd">
+<p>Every price is based on the median of HDB resale transactions since 2012, from <a href="https://data.gov.sg/collections/189/view">data.gov.sg</a>, refreshed weekly. These are past sales, not asking prices, and not a valuation or financial advice.</p>
+<details class="how"><summary>How the figures are worked out</summary>
+<p><b>Distance</b> is the straight line from the block to the nearest MRT station, so a real walk is usually longer. LRT stops are not counted. It is measured against today&rsquo;s network, so a 2013 sale near a line that opened in 2020 still counts as close to it.</p>
+<p><b>$psf</b> divides each sale price by its floor area before taking the median, so towns and bands with different flat sizes compare fairly.</p>
+<p><b>MRT premium</b> is how much more (or less) the median square foot costs within 500m of a station than beyond 500m, for the same town, flat type and years. Blocks near a station are often older or newer than the rest of their town, so the premium mixes location with flat age and model. That is why it can be small, or even negative, in some towns.</p>
+<p><b>The &ldquo;Over 2km&rdquo; band</b> can read high in towns like Punggol, Tampines and Pasir Ris. That comes from the mix of flats (newer, larger flats far from an MRT), not from the distance.</p>
+<p><b>Small samples.</b> Check the sale count (n) before reading much into a thin band. The current year is year to date.</p>
+<p><b>Coverage.</b> This page covers the 336,220 sales whose block could be matched to a station; 419 sales elsewhere on the site could not be geocoded, which is why its totals read 336,639.</p>
+</details></div></section>
 </div>
 </main><footer class="site-footer"><div class="footer-inner">
 <div><p>Source: data.gov.sg resale records, OneMap locations, URA boundaries. Data downloaded 20 December 2026.</p>
@@ -232,17 +236,11 @@ function updWarn(){
   if(sb){const ab=BK.filter((_,i)=>counts()[i]>0).map(b=>BLABELS[BK.indexOf(b)]);document.getElementById('warn-text').textContent=TOWN_LABELS[activeTown]+' transactions in this selection are almost entirely in the '+ab[0]+' band - cross-band comparison has limited meaning here.';}
 }
 function buildFootnote(){
-  const base='<b>Distances are to MRT stations only - LRT stops are not counted.</b> That matters most in the '+
-    'LRT towns: every Punggol block reads as over 500m from a station, and Sengkang, Bukit Panjang and Choa Chu Kang '+
-    'are pushed outward too, even where an LRT stop is a few minutes\u2019 walk away. Distance is straight-line from '+
-    'the block to the station, not a walking route - a real walk is normally longer. It is also measured against '+
-    'today\u2019s network, so a 2013 sale near a line that opened in 2020 still counts as close to it.';
-  const comp=' The "Over 2km" band can read high in towns like Punggol, Tampines and Pasir Ris - a composition '+
-    'effect (newer, larger flats far from MRT), not a proximity premium.';
-  const scope=' This page covers the 336,220 sales whose block could be matched to a station; 419 sales elsewhere on '+
-    'the site could not be geocoded, which is why its totals read 336,639.';
+  // Only what is needed to read the table. The rest is in "About this data".
+  const base='<b>Distances are to MRT stations only.</b> LRT stops are not counted, so every Punggol block reads as over 500m from a '+
+    'station, and Sengkang, Bukit Panjang and Choa Chu Kang read as further out than they are.';
   const blendNote=yL!==yR?' Prices across a multi-year range are transaction-count-weighted blends of yearly medians (exact for a single year).':'';
-  document.getElementById('footnote').innerHTML=base+comp+scope+blendNote;
+  document.getElementById('footnote').innerHTML=base+blendNote;
 }
 // ---- cross-town comparison ----
 const NEAR=['W200','W500'],FAR=['5001k','1k2k','O2k'];
