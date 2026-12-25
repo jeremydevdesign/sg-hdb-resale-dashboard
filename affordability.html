@@ -141,7 +141,7 @@
 <section class="sec more"><h2>Where to look next</h2><div class="bd"><p><a href="/loan-calculator">Loan repayment calculator</a> &middot; <a href="/guides/buying-costs">what a resale flat costs to buy</a></p></div></section>
 <section class="sec fine"><h2>How this is calculated</h2><div class="bd"><div class="src">
     <p>The tool applies Singapore's public housing-finance rules as of 2026 - verify current figures with HDB and your bank, as rules and rates change. It does not check the flat's remaining lease, which can shorten an HDB loan. Figures are estimates, not an offer of credit or financial advice. Data: data.gov.sg.</p>
-    <p class="rev">Rules last reviewed 2026-08-14. Loan-to-value limits and age rules re-checked 2026-12-24.</p>
+    <p class="rev">Rules last reviewed 2026-08-14. Loan-to-value limits and age rules re-checked 2026-12-24, HDB loan income limit 2026-12-25.</p>
     <details class="how"><summary>How the figures are worked out</summary>
     <p><b>HDB loan:</b> interest <code>2.6%</code>, up to <code>75%</code> loan-to-value, capped by the Mortgage Servicing Ratio (repayment &le; <code>30%</code> of gross income), tenure up to 25 years.</p>
     <p><b>Bank loan:</b> qualified at the <code>4%</code> stress rate against both the MSR (<code>30%</code>) and the Total Debt Servicing Ratio (all debts &le; <code>55%</code> of income), up to <code>75%</code> loan-to-value with a minimum <code>5%</code> cash downpayment, tenure up to 30 years. If the tenure is over 25 years, or the loan runs past age 65, the limit drops to <code>55%</code> loan-to-value and the minimum cash downpayment rises to <code>10%</code>. These are the <a href="https://www.mas.gov.sg/regulation/explainers/new-housing-loans/loan-tenure-and-loan-to-value-limits">MAS limits</a> for a buyer with no other housing loan.</p>
@@ -161,7 +161,7 @@ var HDB_RATE = 2.6, BANK_STRESS = 4.0;
 var LTV = 0.75, MSR = 0.30, TDSR = 0.55, MIN_CASH_BANK = 0.05;
 // MAS lower limit for an HDB flat: bank loan over 25 years, or running past age 65 (no other housing loan)
 var LTV_LONG = 0.55, MIN_CASH_LONG = 0.10, LONG_TEN = 25;
-var HDB_INCOME_CEIL = 14000;   // HDB loan income ceiling, families
+var HDB_INCOME_CEIL = 16000;   // HDB loan income ceiling, families (from 24 Aug 2026)
 // Buyer's Stamp Duty, IRAS residential scale
 function bsd(p){var b=[[180000,.01],[180000,.02],[640000,.03],[500000,.04],[1500000,.05],[Infinity,.06]],d=0;for(var i=0;i<b.length&&p>0;i++){var s=Math.min(p,b[i][0]);d+=s*b[i][1];p-=s;}return d;}
 var TEN_HDB_MAX = 25, TEN_BANK_MAX = 30, END_AGE = 65;
