@@ -110,13 +110,14 @@
   </div><p class="nextp">The town list above compares your budget with each town's 4-room median. Open a town for
     its full breakdown, or enter the same budget in <a href="/find-a-flat">Find a Flat</a> to see recent sales.</p></section>
 <section class="sec"><h2>A worked example</h2><div class="bd"><p>Take a couple in their early thirties with a combined monthly income of $8,000, taking an HDB loan over
-    25 years. The Mortgage Servicing Ratio caps the repayment at 30% of income, so $2,400 a month. At the
-    HDB rate of 2.6%, that supports a loan of about <strong>$529k</strong>. The loan can cover up
-    to 75% of the price, so with the other 25%, around $176k, from cash and CPF, they could
-    buy a flat of about $705k. Any savings beyond that add to the price dollar for dollar, because
+    25 years. The Mortgage Servicing Ratio caps the repayment at 30% of income, so $2,400 a month. HDB
+    charges 2.6%, but it works out how much you can borrow at 3%. That gives a loan of about
+    <strong>$506k</strong>, with an actual instalment of about $2,300 a month. The loan can cover up
+    to 75% of the price, so with the other 25%, around $169k, from cash and CPF, they could
+    buy a flat of about $675k. Any savings beyond that add to the price dollar for dollar, because
     the loan stays the same.</p>
-  <p>The same couple with a bank loan is tested differently. The bank must check them at a 4%
-    stress rate, not today's rate, so over the same 25 years the same $2,400 a month supports only
+  <p>The same couple with a bank loan faces a stricter test. The bank must check them at a 4%
+    stress rate, so over the same 25 years the same $2,400 a month supports only
     about $455k, or a flat of about $606k with a 25% downpayment. The actual monthly instalment would be
     lower than the test assumes, but the stress rate is what sets the ceiling.</p>
   <p>If their cash and CPF came to only $150,000, the downpayment would become the limit instead: 25% of the
@@ -141,9 +142,9 @@
 <section class="sec more"><h2>Where to look next</h2><div class="bd"><p><a href="/loan-calculator">Loan repayment calculator</a> &middot; <a href="/guides/buying-costs">what a resale flat costs to buy</a></p></div></section>
 <section class="sec fine"><h2>How this is calculated</h2><div class="bd"><div class="src">
     <p>The tool applies Singapore's public housing-finance rules as of 2026 - verify current figures with HDB and your bank, as rules and rates change. It does not check the flat's remaining lease, which can shorten an HDB loan. Figures are estimates, not an offer of credit or financial advice. Data: data.gov.sg.</p>
-    <p class="rev">Rules last reviewed 2026-08-14. Loan-to-value limits and age rules re-checked 2026-12-24, HDB loan income limit 2026-12-25.</p>
+    <p class="rev">Rules last reviewed 2026-08-14. Loan-to-value limits and age rules re-checked 2026-12-24, HDB loan income limit and 3% test rate 2026-12-25.</p>
     <details class="how"><summary>How the figures are worked out</summary>
-    <p><b>HDB loan:</b> interest <code>2.6%</code>, up to <code>75%</code> loan-to-value, capped by the Mortgage Servicing Ratio (repayment &le; <code>30%</code> of gross income), tenure up to 25 years.</p>
+    <p><b>HDB loan:</b> interest <code>2.6%</code>, up to <code>75%</code> loan-to-value, capped by the Mortgage Servicing Ratio (repayment &le; <code>30%</code> of gross income), tenure up to 25 years. HDB works out how much you can borrow at the higher of <code>3%</code> and its <a href="https://www.hdb.gov.sg/buying-a-flat/flat-grant-and-loan-eligibility/housing-loan/housing-loan-from-hdb">current rate</a>, so the calculator sizes the loan at 3%.</p>
     <p><b>Bank loan:</b> qualified at the <code>4%</code> stress rate against both the MSR (<code>30%</code>) and the Total Debt Servicing Ratio (all debts &le; <code>55%</code> of income), up to <code>75%</code> loan-to-value with a minimum <code>5%</code> cash downpayment, tenure up to 30 years. If the tenure is over 25 years, or the loan runs past age 65, the limit drops to <code>55%</code> loan-to-value and the minimum cash downpayment rises to <code>10%</code>. These are the <a href="https://www.mas.gov.sg/regulation/explainers/new-housing-loans/loan-tenure-and-loan-to-value-limits">MAS limits</a> for a buyer with no other housing loan.</p>
     <p>For both loans, the calculator shortens the tenure so the loan ends by age 65, but not below 5 years. With two borrowers, an HDB loan uses the <a href="https://www.hdb.gov.sg/buying-a-flat/flat-grant-and-loan-eligibility/housing-loan/housing-loan-from-hdb">average age of the applicants</a>, and a bank loan uses the MAS average weighted by each borrower's income. HDB also limits the tenure to the flat's remaining lease minus 20 years, which this page does not check.</p>
     <p>The maximum price is the lower of two figures: the loan your income supports plus all your cash + CPF, and the highest price at which your cash + CPF still cover the minimum downpayment. It assumes you put in everything you enter, so leave out savings you want to keep. The illustrative monthly instalment uses 2.6% (HDB) or your assumed rate (bank). Town budget-match uses each town's median 4-room resale price over the latest 12 months (through December 2026); a median means about half of recent 4-room sales were below it.</p>
@@ -158,6 +159,7 @@ var NAT4 = 628000;
 
 // --- Singapore housing-finance constants (as of 2026; see the note on the page) ---
 var HDB_RATE = 2.6, BANK_STRESS = 4.0;
+var HDB_FLOOR = 3.0;   // HDB sizes its loan at the higher of this floor and its current rate; you still pay HDB_RATE
 var LTV = 0.75, MSR = 0.30, TDSR = 0.55, MIN_CASH_BANK = 0.05;
 // MAS lower limit for an HDB flat: bank loan over 25 years, or running past age 65 (no other housing loan)
 var LTV_LONG = 0.55, MIN_CASH_LONG = 0.10, LONG_TEN = 25;
@@ -222,7 +224,7 @@ function calc(){
   var canStretch = ten < Math.min(maxTen, LONG_TEN);   // suggest a longer loan only up to 25 years
 
   // qualifying monthly repayment ceiling
-  var qualRate = isHdb ? HDB_RATE : BANK_STRESS;
+  var qualRate = isHdb ? Math.max(HDB_RATE, HDB_FLOOR) : BANK_STRESS;
   var msrRoom = MSR*income;
   var ceil = msrRoom;
   if(!isHdb) ceil = Math.min(msrRoom, TDSR*income - debts);   // TDSR applies to bank loans
