@@ -233,7 +233,7 @@ function render(){
   const ms=sel(), all=ms.size===NM;
   document.getElementById('month-pills').innerHTML=
     META.months.map((m,i)=>`<button class="pill${ms.has(i)?' on':''}" data-i="${i}">${mLabel(m)}</button>`).join('')+
-    `<button class="pill alt" data-all="1">${all?'Latest only':'All months'}</button>`;
+    (NM>1?`<button class="pill alt" data-all="1">${all?'Latest only':'All months'}</button>`:'');
   document.getElementById('month-hint').textContent=
     view==='A'?(ms.size>1?`${ms.size} months pooled into each cell`:'one month per cell'):'one column each';
   document.getElementById('month-pills').querySelectorAll('.pill').forEach(b=>b.onclick=()=>{
@@ -373,7 +373,7 @@ function init(){
   let allSales=0;
   ROWS.forEach(c=>allSales+=c.length/S);
   document.getElementById('pg-sub').innerHTML=
-    `${META.year} year to date &middot; ${first}&ndash;${last} &middot; `+
+    `${META.year} year to date &middot; ${NM>1?first+'&ndash;'+last:first} &middot; `+
     `${allSales.toLocaleString()} transactions &middot; ${META.towns.length} towns &middot; Source: data.gov.sg`;
   document.getElementById('lg-thin').textContent=META.thinFlag;
   document.querySelectorAll('.thin-n').forEach(e=>e.textContent=META.thinFlag);

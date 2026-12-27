@@ -50,7 +50,7 @@
 <p class="mut">337,052 resales, Mar 2012 to Dec 2026. Source: data.gov.sg</p>
 <details><summary>How to read this page</summary>
 <p>This is <b>step 1 of the <a href="/#roadmap">seven steps to buying a flat</a></b>: a feel for the whole market before you narrow down.</p>
-<p>Drag the <b>year range</b> and pick a <b>flat type</b>. The figures and charts redraw to match, except the last chart, which always covers every year and flat type.</p>
+<p>Drag the <b>year range</b> and pick a <b>flat type</b>. The figures and charts redraw to match, except the last chart, which always runs from 2012 to 2026 for all flat types.</p>
 <p>These are <b>medians of past sales</b>, not valuations or forecasts. When you&rsquo;re ready to compare real places, move on to <a href="/towns/">Towns</a>.</p></details></div>
 
 <div class="card ctl">
@@ -88,7 +88,7 @@
     <button class="stab" data-sort="vol" onclick="setSort(this)">Volume</button></div>
   <div id="town-list"></div></section>
 <div class="g2r">
-<section class="card"><h2>Price vs growth by town</h2><p class="sub">Each bubble is a town, sized by its number of sales. Towns to the right cost more now. Towns higher up have grown more. All years, all flat types.</p>
+<section class="card"><h2>Price vs growth by town</h2><p class="sub">Each bubble is a town, sized by its number of sales. Towns to the right cost more now. Towns higher up have grown more. All flat types.</p>
   <p class="sub ylab">Growth since 2012</p>
   <div class="chart-shell"><svg id="bubble-svg" role="img" aria-label="Towns plotted by median price against price growth, bubble size showing sales volume"></svg><div class="tip" id="bubble-tt" hidden></div></div></section>
 <section class="card"><h2>Make sense of these prices</h2>
@@ -105,7 +105,7 @@
 <p><b>Medians.</b> A median is the middle sale when all sales are lined up by price. Unlike an average, a handful of unusually expensive or cheap flats cannot drag it far. Prices are as transacted, not adjusted for inflation.</p>
 <p><b>Current year.</b> It is year to date, so its figures firm up as more sales are registered.</p>
 <p><b>Mix of flats.</b> A town's all-types median moves with its mix: a year in which it sold more 5-room flats looks dearer even if no flat got pricier. Pick a single flat type for a like-for-like read.</p>
-<p><b>Growth</b> in the town comparison runs from the first to the last year you pick, for the flat types you pick. The bubble chart always compares 2012 with the current year, across all flat types, and sizes each bubble by the town's total sales over that time.</p>
+<p><b>Growth</b> in the town comparison runs from the first to the last year you pick, for the flat types you pick. The bubble chart always compares 2012 with 2026, across all flat types, and sizes each bubble by the town's total sales over that time.</p>
 <p><b>Small samples.</b> When you pick a flat type, any year in which a town had fewer than 3 sales of it is left out rather than shown as an unreliable median.</p>
 </details></div></section>
 </div>
@@ -129,7 +129,10 @@ const FT_STACK=FT_ORDER.concat(['OTHER']);
 const TOWN_LABELS={"ANG MO KIO":"Ang Mo Kio","BEDOK":"Bedok","BISHAN":"Bishan","BUKIT BATOK":"Bukit Batok","BUKIT MERAH":"Bukit Merah","BUKIT PANJANG":"Bukit Panjang","BUKIT TIMAH":"Bukit Timah","CENTRAL AREA":"Central Area","CHOA CHU KANG":"Choa Chu Kang","CLEMENTI":"Clementi","GEYLANG":"Geylang","HOUGANG":"Hougang","JURONG EAST":"Jurong East","JURONG WEST":"Jurong West","KALLANG/WHAMPOA":"Kallang/Whampoa","MARINE PARADE":"Marine Parade","PASIR RIS":"Pasir Ris","PUNGGOL":"Punggol","QUEENSTOWN":"Queenstown","SEMBAWANG":"Sembawang","SENGKANG":"Sengkang","SERANGOON":"Serangoon","TAMPINES":"Tampines","TOA PAYOH":"Toa Payoh","WOODLANDS":"Woodlands","YISHUN":"Yishun"};
 function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-');}
 const MINY=YEARS_ALL[0],MAXY=YEARS_ALL[YEARS_ALL.length-1],RG=MAXY-MINY;
-let yL=MINY,yR=MAXY,activeFts=new Set(['ALL']),sortMode='med';
+// The headline, first view and bubble chart describe REFY: in January that is last
+// year, as the new one has too few sales to lead with. The slider reaches both.
+const REFY=2026,LAST_OPEN=true;
+let yL=MINY,yR=REFY,activeFts=new Set(['ALL']),sortMode='med';
 
 function years(){return YEARS_ALL.filter(y=>y>=yL&&y<=yR);}
 function afts(){const a=[];if(activeFts.has('ALL'))a.push('ALL');FT_ORDER.forEach(f=>{if(activeFts.has(f))a.push(f);});return a;}
@@ -173,7 +176,7 @@ function initSlider(){
 
 // ---- headline ----
 function buildHeadline(){
-  const g=((D.OVERALL[String(MAXY)].med-D.OVERALL[String(MINY)].med)/D.OVERALL[String(MINY)].med*100).toFixed(0);
+  const g=((D.OVERALL[String(REFY)].med-D.OVERALL[String(MINY)].med)/D.OVERALL[String(MINY)].med*100).toFixed(0);
   const peak=Object.entries(D.OVERALL).reduce((a,b)=>b[1].cnt>a[1].cnt?b:a);
   document.getElementById('headline').innerHTML=`The median resale flat costs <strong>${g}% more</strong> than in ${MINY}. Prices were flat from 2014 to 2020, then rose sharply from 2021. Sales peaked in <strong>${peak[0]}</strong>, at ${peak[1].cnt.toLocaleString('en-SG')}.`;
 }
@@ -255,7 +258,7 @@ function buildTrend(){
   svg.onpointermove=e=>{
     const px=e.clientX-svg.getBoundingClientRect().left,i=Math.max(0,Math.min(ys.length-1,Math.round((px-PL)/(W-PL-PR)*(ys.length-1))||0));
     hv.style.display='';hv.firstChild.setAttribute('x1',x(i));hv.firstChild.setAttribute('x2',x(i));
-    tt.innerHTML=`<b>${ys[i]}${ys[i]===MAXY?' so far':''}</b>`+lines.slice().reverse().map(l=>l.data[i]==null?'':`<br><i class="ln-k" style="background:${FT_COLORS[l.key]}"></i>${FT_LABELS[l.key]} ${HC.money(l.data[i])}`).join('');
+    tt.innerHTML=`<b>${ys[i]}${ys[i]===MAXY&&LAST_OPEN?' so far':''}</b>`+lines.slice().reverse().map(l=>l.data[i]==null?'':`<br><i class="ln-k" style="background:${FT_COLORS[l.key]}"></i>${FT_LABELS[l.key]} ${HC.money(l.data[i])}`).join('');
     tt.hidden=false;const lf=x(i)+14;tt.style.left=(lf+tt.offsetWidth>W?x(i)-tt.offsetWidth-14:lf)+'px';tt.style.top=PT+'px';};
   svg.onpointerleave=()=>{hv.style.display='none';tt.hidden=true;};
 }
@@ -387,7 +390,7 @@ function buildBubble(){
   let g='';
   for(let v=xmin;v<=xmax+1;v+=xs)g+=`<line class="gl" x1="${x(v)}" y1="${PT}" x2="${x(v)}" y2="${H-PB}"/><text class="ax" x="${x(v)}" y="${H-PB+20}" text-anchor="${v===xmax||x(v)>W-24?'end':'middle'}">${fmtK(v)}</text>`;
   for(let v=ymin;v<=ymax+.01;v+=yst)g+=`<line class="gl" x1="${PL}" y1="${y(v)}" x2="${W-PR}" y2="${y(v)}"/><text class="ax" x="0" y="${y(v)+4.5}">${Math.round(v)}%</text>`;
-  g+=`<text class="lab" x="${(PL+W-PR)/2}" y="${H-6}" text-anchor="middle">Median price in ${MAXY}</text>`;
+  g+=`<text class="lab" x="${(PL+W-PR)/2}" y="${H-6}" text-anchor="middle">Median price in ${REFY}</text>`;
   const pt=towns.map(([t,d])=>({t,n:TOWN_LABELS[t],x:x(d.medLast),y:y(d.growth),r:rad(d.vol)})).sort((a,b)=>b.r-a.r);
   pt.forEach(p=>{g+=`<circle cx="${p.x}" cy="${p.y}" r="${p.r}" class="bub" data-town="${p.t}"/>`;});
   // Name every town that has room beside its bubble; the rest are named on hover and in the list.
@@ -405,8 +408,8 @@ function buildBubble(){
     c.addEventListener('pointermove',e=>{
       if(e.pointerType!=='mouse')return;
       const t=c.dataset.town,d=D.BUBBLE[t];
-      tt.innerHTML=`<strong>${TOWN_LABELS[t]}</strong><br>${MAXY} median: ${fmtK(d.medLast)}<br>`+
-        `Growth since ${MINY}: ${d.growth>=0?'+':''}${d.growth}%<br>${d.vol.toLocaleString()} sales since ${MINY}`;
+      tt.innerHTML=`<strong>${TOWN_LABELS[t]}</strong><br>${REFY} median: ${fmtK(d.medLast)}<br>`+
+        `Growth since ${MINY}: ${d.growth>=0?'+':''}${d.growth}%<br>${d.vol.toLocaleString()} sales, ${MINY} to ${REFY}`;
       const sh=svg.parentElement.getBoundingClientRect();
       tt.style.left=Math.max(0,Math.min(e.clientX-sh.left+12,sh.width-210))+'px';
       tt.style.top=(e.clientY-sh.top+12)+'px';tt.hidden=false;});
