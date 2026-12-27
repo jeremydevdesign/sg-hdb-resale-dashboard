@@ -20,7 +20,7 @@ One person builds and runs it with AI coding tools. [How this was made](https://
 - **Look up prices:** [26 town pages](https://sghdbresale.com/towns/), a [block-by-block map](https://sghdbresale.com/map) and a [search](https://sghdbresale.com/search) of individual sales since 2024.
 - **Explore the market:** six dashboards, covering the [overview](https://sghdbresale.com/overview), [this year](https://sghdbresale.com/this-year), [flats within a budget](https://sghdbresale.com/find-a-flat), [distance to an MRT station](https://sghdbresale.com/analysis-by-town), [postal districts](https://sghdbresale.com/by-district) and [insights](https://sghdbresale.com/insights).
 - **Follow the news:** a [monthly update](https://sghdbresale.com/this-month), a [million-dollar flat count](https://sghdbresale.com/million-dollar-flats) and the official [Resale Price Index](https://sghdbresale.com/resale-price-index).
-- **Plan a purchase:** [calculators](https://sghdbresale.com/calculators) for affordability, loans, grants and stamp duty, and ten plain-English [guides](https://sghdbresale.com/guides/).
+- **Plan a purchase:** [calculators](https://sghdbresale.com/calculators) for affordability, loans, grants and stamp duty, and 12 plain-English [guides](https://sghdbresale.com/guides/).
 
 ## How it works
 
