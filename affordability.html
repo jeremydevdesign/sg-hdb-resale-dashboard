@@ -91,7 +91,7 @@
     </div>
     <div class="field span" id="rate-field" style="display:none">
       <label for="rate">Assumed bank interest rate <span class="hint">%, for the illustrative instalment</span></label>
-      <input type="number" id="rate" inputmode="decimal" min="0.5" max="6" step="0.1" value="3.5">
+      <input type="number" id="rate" inputmode="decimal" min="0.5" max="6" step="0.1" value="2.5">
     </div>
   </div></div><div class="result" id="result" aria-live="polite">
     <p class="big">Estimated maximum flat price</p>
@@ -141,8 +141,8 @@
     above.</p></div></section>
 <section class="sec more"><h2>Where to look next</h2><div class="bd"><p><a href="/loan-calculator">Loan repayment calculator</a> &middot; <a href="/guides/buying-costs">what a resale flat costs to buy</a></p></div></section>
 <section class="sec fine"><h2>How this is calculated</h2><div class="bd"><div class="src">
-    <p>The tool applies Singapore's public housing-finance rules as of 2026 - verify current figures with HDB and your bank, as rules and rates change. It does not check the flat's remaining lease, which can shorten an HDB loan. Figures are estimates, not an offer of credit or financial advice. Data: data.gov.sg.</p>
-    <p class="rev">Rules last reviewed 2026-08-14. Loan-to-value limits and age rules re-checked 2026-12-24, HDB loan income limit and 3% test rate 2026-12-25.</p>
+    <p>The tool applies Singapore's public housing-finance rules as of December 2026 - verify current figures with HDB and your bank, as rules and rates change. It does not check the flat's remaining lease: a short lease can shorten an HDB loan and lower its 75% limit. Figures are estimates, not an offer of credit or financial advice. Data: data.gov.sg.</p>
+    <p class="rev">Rules last reviewed 2026-12-27.</p>
     <details class="how"><summary>How the figures are worked out</summary>
     <p><b>HDB loan:</b> interest <code>2.6%</code>, up to <code>75%</code> loan-to-value, capped by the Mortgage Servicing Ratio (repayment &le; <code>30%</code> of gross income), tenure up to 25 years. HDB works out how much you can borrow at the higher of <code>3%</code> and its <a href="https://www.hdb.gov.sg/buying-a-flat/flat-grant-and-loan-eligibility/housing-loan/housing-loan-from-hdb">current rate</a>, so the calculator sizes the loan at 3%.</p>
     <p><b>Bank loan:</b> qualified at the <code>4%</code> stress rate against both the MSR (<code>30%</code>) and the Total Debt Servicing Ratio (all debts &le; <code>55%</code> of income), up to <code>75%</code> loan-to-value with a minimum <code>5%</code> cash downpayment, tenure up to 30 years. If the tenure is over 25 years, or the loan runs past age 65, the limit drops to <code>55%</code> loan-to-value and the minimum cash downpayment rises to <code>10%</code>. These are the <a href="https://www.mas.gov.sg/regulation/explainers/new-housing-loans/loan-tenure-and-loan-to-value-limits">MAS limits</a> for a buyer with no other housing loan.</p>
@@ -157,7 +157,7 @@
 var TOWNS = {"Ang Mo Kio":{"med":615000,"slug":"ang-mo-kio"},"Bedok":{"med":597000,"slug":"bedok"},"Bishan":{"med":788000,"slug":"bishan"},"Bukit Batok":{"med":620000,"slug":"bukit-batok"},"Bukit Merah":{"med":938000,"slug":"bukit-merah"},"Bukit Panjang":{"med":569000,"slug":"bukit-panjang"},"Bukit Timah":{"med":925000,"slug":"bukit-timah"},"Central Area":{"med":1160000,"slug":"central-area"},"Choa Chu Kang":{"med":553250,"slug":"choa-chu-kang"},"Clementi":{"med":781500,"slug":"clementi"},"Geylang":{"med":750000,"slug":"geylang"},"Hougang":{"med":616000,"slug":"hougang"},"Jurong East":{"med":545000,"slug":"jurong-east"},"Jurong West":{"med":530000,"slug":"jurong-west"},"Kallang/Whampoa":{"med":900000,"slug":"kallang-whampoa"},"Marine Parade":{"med":631500,"slug":"marine-parade"},"Pasir Ris":{"med":635000,"slug":"pasir-ris"},"Punggol":{"med":680000,"slug":"punggol"},"Queenstown":{"med":1050000,"slug":"queenstown"},"Sembawang":{"med":600000,"slug":"sembawang"},"Sengkang":{"med":640444,"slug":"sengkang"},"Serangoon":{"med":649000,"slug":"serangoon"},"Tampines":{"med":670000,"slug":"tampines"},"Toa Payoh":{"med":1020000,"slug":"toa-payoh"},"Woodlands":{"med":545000,"slug":"woodlands"},"Yishun":{"med":550000,"slug":"yishun"}};
 var NAT4 = 628000;
 
-// --- Singapore housing-finance constants (as of 2026; see the note on the page) ---
+// --- Singapore housing-finance constants (as of December 2026; see the note on the page) ---
 var HDB_RATE = 2.6, BANK_STRESS = 4.0;
 var HDB_FLOOR = 3.0;   // HDB sizes its loan at the higher of this floor and its current rate; you still pay HDB_RATE
 var LTV = 0.75, MSR = 0.30, TDSR = 0.55, MIN_CASH_BANK = 0.05;
@@ -244,7 +244,7 @@ function calc(){
   document.getElementById('bk-loan').textContent = money(loan);
   document.getElementById('bk-down').textContent = money(down);
   document.getElementById('bk-monthly').textContent = money(monthly);
-  document.getElementById('bk-monthly-l').textContent = 'monthly instalment (' + ten + 'y' + (isHdb?', 2.6%':', '+(num('rate')||3.5)+'%') + ')';
+  document.getElementById('bk-monthly-l').textContent = 'monthly instalment (' + ten + 'y' + (isHdb?', 2.6%':', '+(num('rate')||2.5)+'%') + ')';
 
   // which constraint binds
   var bind = document.getElementById('binding');
